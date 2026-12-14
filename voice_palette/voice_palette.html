@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ボイスパレット12｜邦楽・歌声診断ゲーム</title>
+  <meta name="description" content="8問の質問に答えるだけで、あなたの歌声にぴったりの邦楽アーティストとおすすめ曲がわかる全12タイプの歌声診断" />
+  <meta name="theme-color" content="#FF6B8B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ボイスパレット12" />
+
+  <!-- GitHub Pages 公開用 OGP メタタグ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:site_name" content="ボイスパレット12" />
+  <meta property="og:title" content="ボイスパレット12｜邦楽・歌声診断ゲーム" />
+  <meta property="og:description" content="音域・声質・響き・表現力の4軸で12タイプに分類。あなたの声に合うアーティスト＆おすすめ曲が見つかる！" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ボイスパレット12｜邦楽・歌声診断ゲーム" />
+  <meta name="twitter:description" content="全12キャラからあなたの歌声タイプと似合う邦楽アーティスト・名曲を診断！" />
+
+  <!-- 外部ファイル依存ゼロのインラインSVGファビコン -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF6B8B'/%3E%3Cstop offset='50%25' stop-color='%239B72FF'/%3E%3Cstop offset='100%25' stop-color='%2356B4FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M36 14v24.2A8 8 0 1 0 40 45V23h10v-9H36z' fill='%23ffffff'/%3E%3C/svg%3E"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #FFF9F5;
+      --bg-lavender: #F4EEFF;
+      --ink: #2B2342;
+      --muted: #6A6085;
+      --coral: #FF6B8B;
+      --mint: #2DD4BF;
+      --sky: #56B4FF;
+      --lemon: #FFD166;
+      --violet: #9B72FF;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: "M PLUS Rounded 1c", "Inter", -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 182, 199, 0.42), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(167, 243, 208, 0.42), transparent 32%),
+        radial-gradient(circle at 82% 85%, rgba(196, 181, 253, 0.45), transparent 36%),
+        radial-gradient(circle at 15% 86%, rgba(254, 240, 138, 0.36), transparent 34%),
+        linear-gradient(155deg, var(--bg-cream) 0%, #FFFDFB 46%, var(--bg-lavender) 100%);
+    }
+
+    /* スマホ操作最適化：ダブルタップズーム抑制＆最小48pxタップ領域 */
+    button,
+    a,
+    [role="button"] {
+      touch-action: manipulation;
+      min-height: 48px;
+      font-size: 16px;
+    }
+
+    .app-shell {
+      padding-top: calc(12px + var(--safe-top));
+      padding-right: calc(14px + var(--safe-right));
+      padding-bottom: calc(104px + var(--safe-bottom));
+      padding-left: calc(14px + var(--safe-left));
+    }
+
+    /* 下部固定アクションバー（片手操作・ホームバー対応） */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 10px calc(14px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(14px + var(--safe-left));
+      background: rgba(255, 253, 251, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 2px solid rgba(233, 224, 255, 0.9);
+      box-shadow: 0 -10px 28px rgba(43, 35, 66, 0.08);
+    }
+
+    /* ボトムシート型 全12キャラ図鑑モーダル */
+    .dex-sheet {
+      max-height: 88dvh;
+      border-radius: 28px 28px 0 0;
+      padding-bottom: var(--safe-bottom);
+      animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .dex-sheet {
+        border-radius: 28px;
+        padding-bottom: 0;
+      }
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(36px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* 背景の浮遊音符アニメーション */
+    .floating-note {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.24;
+      animation: driftNote 9s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes driftNote {
+      0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
+      50% { transform: translateY(-16px) rotate(8deg) scale(1.06); }
+    }
+
+    /* キャラクターの弾むアニメーション */
+    .char-bounce {
+      animation: charBob 3.2s ease-in-out infinite;
+    }
+
+    @keyframes charBob {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.015); }
+    }
+
+    /* 画面遷移アニメーション */
+    .screen-enter {
+      animation: screenFade 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes screenFade {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ポップな立体ボタン */
+    .btn-pop {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      box-shadow: 0 5px 0 rgba(43, 35, 66, 0.14), 0 10px 20px rgba(155, 114, 255, 0.18);
+    }
+
+    .btn-pop:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(43, 35, 66, 0.14), 0 4px 10px rgba(155, 114, 255, 0.14);
+    }
+
+    .btn-pop:disabled {
+      opacity: 0.45;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* 選択肢カード */
+    .choice-card {
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      box-shadow: 0 4px 0 rgba(43, 35, 66, 0.08);
+    }
+
+    .choice-card:active {
+      transform: scale(0.985);
+    }
+
+    .choice-card.selected {
+      border-color: var(--coral);
+      background: linear-gradient(135deg, #FFF0F4 0%, #F5F0FF 100%);
+      box-shadow: 0 4px 0 rgba(255, 107, 139, 0.3);
+    }
+
+    /* ガラス風ポップカード */
+    .studio-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 36px rgba(74, 54, 128, 0.09);
+    }
+
+    /* 波形バー */
+    .eq-bar {
+      animation: eqPulse 1.2s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-purple-950">
+  <!-- 背景の装飾音符 -->
+  <div id="floating-notes-layer" aria-hidden="true"></div>
+
+  <!-- メインコンテナ -->
+  <div class="app-shell relative z-10 w-full max-w-3xl mx-auto min-h-screen flex flex-col">
+    <!-- ヘッダー -->
+    <header class="flex items-center justify-between gap-2 mb-4 sm:mb-6">
+      <button
+        id="btn-home"
+        type="button"
+        class="flex items-center gap-2 bg-white/90 hover:bg-white px-3.5 py-2 rounded-full border-2 border-purple-100 shadow-sm transition cursor-pointer"
+        aria-label="トップ画面に戻る"
+      >
+        <span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF6B8B] via-[#9B72FF] to-[#56B4FF] text-white flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+          </svg>
+        </span>
+        <span class="font-extrabold text-base tracking-tight text-[#2B2342] whitespace-nowrap">
+          ボイスパレット<span class="text-[#FF6B8B]">12</span>
+        </span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="btn-open-dex-header"
+          type="button"
+          class="bg-white/90 hover:bg-white text-[#2B2342] font-bold px-3.5 py-2 rounded-full border-2 border-purple-100 shadow-sm transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+        >
+          <span aria-hidden="true">🎀</span>
+          <span class="text-sm sm:text-base">図鑑</span>
+        </button>
+
+        <button
+          id="btn-sound-toggle"
+          type="button"
+          class="bg-white/90 hover:bg-white text-[#2B2342] font-bold px-3.5 py-2 rounded-full border-2 border-purple-100 shadow-sm transition flex items-center gap-1 cursor-pointer whitespace-nowrap"
+          aria-pressed="true"
+          aria-label="効果音のON・OFF切り替え"
+        >
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span id="sound-label" class="hidden sm:inline text-sm">音ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 動的コンテンツ領域 -->
+    <main id="app-main" class="flex-1 flex flex-col justify-start sm:justify-center"></main>
+
+    <!-- フッター -->
+    <footer class="mt-6 text-center text-xs text-[#6A6085]">
+      <p>歌声診断ゲーム ＠ちょもらんま太郎</p>
+    </footer>
+  </div>
+
+  <!-- 片手操作しやすい画面下部の固定アクションバー -->
+  <nav
+    id="bottom-dock"
+    class="bottom-dock"
+    aria-label="メイン操作バー"
+  >
+    <div id="bottom-dock-inner" class="w-full max-w-3xl mx-auto flex items-center gap-2.5"></div>
+  </nav>
+
+  <!-- 全12キャラ図鑑（スマホではボトムシート、PCでは中央モーダル） -->
+  <div
+    id="dex-modal"
+    class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-[#231B38]/55 backdrop-blur-sm sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dex-modal-title"
+  >
+    <div class="dex-sheet bg-[#FFFDFB] w-full max-w-3xl border-t-4 sm:border-4 border-white shadow-2xl flex flex-col overflow-hidden">
+      <!-- スマホ向けドラッグハンドル装飾 -->
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1 bg-[#FFE8EF]">
+        <span class="w-11 h-1.5 rounded-full bg-purple-300/70"></span>
+      </div>
+      <div class="px-4 sm:px-5 py-3.5 bg-gradient-to-r from-[#FFE8EF] via-[#F2EAFF] to-[#E3F7FF] flex items-center justify-between gap-3 border-b border-purple-100">
+        <div>
+          <h2 id="dex-modal-title" class="text-lg font-extrabold text-[#2B2342]">
+            全12キャラ図鑑 🎤
+          </h2>
+          <p class="text-xs text-[#6A6085]">タップで声質解説＆男女各5曲をチェック</p>
+        </div>
+        <button
+          id="btn-close-dex"
+          type="button"
+          class="w-12 h-12 rounded-full bg-white hover:bg-pink-50 text-[#2B2342] font-extrabold text-xl border-2 border-purple-100 shadow-sm cursor-pointer flex items-center justify-center shrink-0"
+          aria-label="図鑑を閉じる"
+        >
+          ×
+        </button>
+      </div>
+      <div id="dex-grid" class="p-4 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div
+    id="toast"
+    class="fixed left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 translate-y-3"
+    style="bottom: calc(82px + var(--safe-bottom));"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="bg-[#2B2342] text-white font-bold text-sm px-5 py-3 rounded-full shadow-xl flex items-center gap-2 whitespace-nowrap">
+      <span aria-hidden="true">✨</span>
+      <span id="toast-text">コピーしました！</span>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    /**
+     * Web Audio API 効果音エンジン
+     * iOS Safari / Android Chrome の自動再生制限に対応し、初回タップで安全にアンロック
+     */
+    const SoundFX = {
+      enabled: true,
+      ctx: null,
+      unlocked: false,
+
+      unlock() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          if (this.ctx && !this.unlocked) {
+            const buffer = this.ctx.createBuffer(1, 1, 22050);
+            const source = this.ctx.createBufferSource();
+            source.buffer = buffer;
+            source.connect(this.ctx.destination);
+            source.start(0);
+            this.unlocked = true;
+          }
+        } catch (err) {
+          // 音声非対応環境では無視
+        }
+      },
+
+      ensureContext() {
+        if (!this.enabled) return null;
+        this.unlock();
+        return this.ctx;
+      },
+
+      playTone(freq, duration = 0.12, type = "sine", gainPeak = 0.075, delay = 0) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (err) {
+          // 無視
+        }
+      },
+
+      playStart() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          this.playTone(f, 0.15, "triangle", 0.07, i * 0.05);
+        });
+      },
+
+      playSelect(optionIndex) {
+        const notes = [523.25, 587.33, 659.25, 783.99];
+        const base = notes[optionIndex % notes.length];
+        this.playTone(base, 0.1, "sine", 0.075, 0);
+        this.playTone(base * 1.25, 0.13, "triangle", 0.045, 0.04);
+      },
+
+      playBack() {
+        this.playTone(440, 0.08, "sine", 0.05, 0);
+        this.playTone(349.23, 0.1, "sine", 0.045, 0.035);
+      },
+
+      playResult() {
+        [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((f, i) => {
+          this.playTone(f, 0.32, "triangle", 0.065, i * 0.06);
+        });
+      }
+    };
+
+    // 初回タッチ・クリックで AudioContext を確実にアンロック
+    ["pointerdown", "touchstart", "click"].forEach((evt) => {
+      window.addEventListener(evt, () => SoundFX.unlock(), { once: true, passive: true });
+    });
+
+    /**
+     * 音域・声質・響き・表現力の4軸スコアリング（全8問・各4択）
+     */
+    const QUESTIONS = [
+      {
+        id: "q1",
+        axisTag: "音域帯・快適レンジ",
+        title: "カラオケで無理なく一番気持ちよく響く音の高さは？",
+        subtitle: "喉を締めずに自然と声が出る音域を選んでください",
+        options: [
+          {
+            label: "原曲キーの高いサビでも軽やかに突き抜ける",
+            hint: "高音域に伸びやかさがある",
+            scores: { High: 3.4, Head: 1.5, Clear: 0.7 }
+          },
+          {
+            label: "高すぎず低すぎず、会話に近い中音域が一番安定する",
+            hint: "メロディの芯を作りやすい",
+            scores: { Mid: 3.4, Clear: 0.9, Chest: 0.6 }
+          },
+          {
+            label: "Aメロや低いフレーズで声に厚みと落ち着きが出る",
+            hint: "低音域の存在感が魅力",
+            scores: { Low: 3.4, Chest: 1.5, Husky: 0.6 }
+          },
+          {
+            label: "地声は中音寄りだが、裏声に切り替えると高音も得意",
+            hint: "中～高音を柔らかく往復できる",
+            scores: { High: 1.9, Mid: 1.7, Airy: 1.1, Head: 1.4 }
+          }
+        ]
+      },
+      {
+        id: "q2",
+        axisTag: "声の質感・倍音成分",
+        title: "自分の話し声や歌い出しの「声の質感」に近いものは？",
+        subtitle: "マイクを通したときの倍音や空気の混ざり方に注目",
+        options: [
+          {
+            label: "輪郭がくっきりして、ガラスやベルのように澄んでいる",
+            hint: "基音と高次倍音がクリア",
+            scores: { Clear: 3.5, Head: 0.6 }
+          },
+          {
+            label: "息がふわっと混ざり、シルクや霧のように柔らかい",
+            hint: "ウィスパー・エアリー成分が豊富",
+            scores: { Airy: 3.5, Head: 0.8 }
+          },
+          {
+            label: "少しザラつきやエッジがあり、温度や色気を感じる",
+            hint: "ハスキー・スモーキーな倍音",
+            scores: { Husky: 3.5, Chest: 0.8 }
+          },
+          {
+            label: "普段は澄んでいるが、感情が入るとかすれや熱が乗る",
+            hint: "クリアさとハスキーの二面性",
+            scores: { Clear: 1.6, Husky: 1.9, Chest: 0.7 }
+          }
+        ]
+      },
+      {
+        id: "q3",
+        axisTag: "発声・共鳴ポジション",
+        title: "サビの高い音に差し掛かったとき、自然とどう歌う？",
+        subtitle: "声が響いている場所（頭・鼻腔・胸）をイメージ",
+        options: [
+          {
+            label: "おでこや頭頂部へフッと抜くようにファルセットへ移行する",
+            hint: "頭腔共鳴が優位",
+            scores: { Head: 3.2, Airy: 1.2, High: 0.9 }
+          },
+          {
+            label: "胸や体幹で支えたまま、芯のある地声感で押し切る",
+            hint: "胸声・ベルティング寄り",
+            scores: { Chest: 3.2, Husky: 0.9, Mid: 0.6 }
+          },
+          {
+            label: "鼻の奥にキュッと集めて、鋭く明るい響きを飛ばす",
+            hint: "前方の鳴り（ツワング）が得意",
+            scores: { Head: 1.8, Clear: 1.7, High: 1.2 }
+          },
+          {
+            label: "喉の奥を広く開けて、深く丸い響きで包み込む",
+            hint: "咽頭共鳴・深いチェスト寄り",
+            scores: { Chest: 2.3, Low: 1.5, Airy: 0.6 }
+          }
+        ]
+      },
+      {
+        id: "q4",
+        axisTag: "聴覚印象・キャラクター",
+        title: "録音した自分の歌声を聴いたとき、よく感じる印象は？",
+        subtitle: "他人から褒められるポイントでもOKです",
+        options: [
+          {
+            label: "「透明感がある」「聴いていて真っ直ぐ届く」",
+            hint: "雑味の少ないピュアな響き",
+            scores: { Clear: 2.8, Ballad: 1.0, Head: 0.7 }
+          },
+          {
+            label: "「癒やされる」「切なくて儚い雰囲気が出る」",
+            hint: "空気感と繊細なニュアンス",
+            scores: { Airy: 2.8, Ballad: 1.2, Head: 0.6 }
+          },
+          {
+            label: "「カッコいい」「大人っぽくて印象に残る」",
+            hint: "エッジと深みのある声色",
+            scores: { Husky: 2.6, Low: 1.0, Chest: 0.9 }
+          },
+          {
+            label: "「ノリが良い」「声に表情があってワクワクする」",
+            hint: "アタックとリズムのキレ",
+            scores: { Groove: 2.8, Clear: 0.9, Mid: 0.7 }
+          }
+        ]
+      },
+      {
+        id: "q5",
+        axisTag: "表現・リズム感",
+        title: "歌っていて一番テンションが上がる曲のテンポやノリは？",
+        subtitle: "自然と体が動くグルーヴのタイプ",
+        options: [
+          {
+            label: "跳ねるビートや裏拍に乗って、軽快に弾むポップス",
+            hint: "シンコペーションが得意",
+            scores: { Groove: 3.3, Clear: 0.7 }
+          },
+          {
+            label: "ピアノや弦に乗せて、一音ずつ丁寧に紡ぐバラード",
+            hint: "レガートと抑揚が得意",
+            scores: { Ballad: 3.3, Clear: 0.6 }
+          },
+          {
+            label: "ゆったり揺れるLo-FiやR&B系のメロウなビート",
+            hint: "レイドバックした浮遊感",
+            scores: { Groove: 2.1, Airy: 1.5, Mid: 0.7 }
+          },
+          {
+            label: "ドラムとベースがうねるロック・ソウル系の熱いグルーヴ",
+            hint: "アタックの強いビート感",
+            scores: { Groove: 2.1, Husky: 1.3, Chest: 1.2 }
+          }
+        ]
+      },
+      {
+        id: "q6",
+        axisTag: "語尾処理・ニュアンス",
+        title: "フレーズの語尾（歌い終わり）のクセに一番近いのは？",
+        subtitle: "歌の余韻をどう作るかでタイプがくっきり分かれます",
+        options: [
+          {
+            label: "音程をピタッと保ち、細かなビブラートで綺麗に伸ばす",
+            hint: "ロングトーンの安定感が武器",
+            scores: { Ballad: 2.6, Clear: 1.4, Head: 0.6 }
+          },
+          {
+            label: "ため息みたいに息へ溶かしながら、そっと消していく",
+            hint: "フォール＆ウィスパーの余韻",
+            scores: { Ballad: 1.8, Airy: 2.2, Head: 0.6 }
+          },
+          {
+            label: "キュッと短く切ったり、軽くしゃくり・フェイクを入れる",
+            hint: "グルーヴを作る語尾コントロール",
+            scores: { Groove: 3.0, Mid: 0.7 }
+          },
+          {
+            label: "わずかに喉を鳴らして、余韻に渋さや熱を残す",
+            hint: "エッジ・がなり系のニュアンス",
+            scores: { Husky: 2.4, Chest: 1.2, Low: 0.7 }
+          }
+        ]
+      },
+      {
+        id: "q7",
+        axisTag: "息の圧・声帯コントロール",
+        title: "喉の力加減や息の使い方はどちらのタイプ？",
+        subtitle: "1曲歌い終えたときの感覚もヒントになります",
+        options: [
+          {
+            label: "少ない息を細く長くコントロールして、澄んだ音を保つ",
+            hint: "声帯閉鎖がバランス良くクリア",
+            scores: { Clear: 2.2, Head: 1.4, High: 0.8 }
+          },
+          {
+            label: "たっぷりの息を流し続け、柔らかな空気の膜で包む",
+            hint: "ブレスフロー豊かな発声",
+            scores: { Airy: 2.6, Head: 1.1 }
+          },
+          {
+            label: "お腹からしっかり息圧をかけて、太い声で鳴らし切る",
+            hint: "高い呼気圧とパワフルな鳴り",
+            scores: { Chest: 2.7, Husky: 1.2 }
+          },
+          {
+            label: "Aメロは息多め、サビで一気に芯を立てる緩急タイプ",
+            hint: "ダイナミクスの幅が広い",
+            scores: { Ballad: 1.6, Airy: 1.1, Chest: 1.1, Mid: 0.6 }
+          }
+        ]
+      },
+      {
+        id: "q8",
+        axisTag: "最大の武器・ステージ像",
+        title: "聴き手に一番届けたい自分の歌の武器は？",
+        subtitle: "最後の質問！直感でピンとくるものを選んでください",
+        options: [
+          {
+            label: "空へ突き抜けるような爽快感とキラキラした高音",
+            hint: "聴く人の視界をパッと開く声",
+            scores: { High: 2.6, Clear: 1.2, Head: 0.9 }
+          },
+          {
+            label: "隣でそっと寄り添うような優しさと心地よい空気感",
+            hint: "夜や休日に何度も聴きたくなる声",
+            scores: { Airy: 2.2, Ballad: 1.2, Mid: 0.9 }
+          },
+          {
+            label: "聴く人の心を躍らせるリズム感と華やかな表現力",
+            hint: "ライブやフェスで一体感を生む声",
+            scores: { Groove: 2.6, Mid: 1.0, Clear: 0.7 }
+          },
+          {
+            label: "一瞬で空気を変える深い低音と魂のこもった説得力",
+            hint: "イントロの数秒で惹きつける声",
+            scores: { Low: 2.6, Husky: 1.3, Chest: 1.0 }
+          }
+        ]
+      }
+    ];
+
+    /**
+     * 全12タイプのキャラクター定義（基本情報・声質解説・レーダー値）
+     */
+    const CHARACTERS = [
+      {
+        id: "sorane",
+        number: "01",
+        name: "ソラネ",
+        catchphrase: "澄み渡るクリスタルソプラノ",
+        code: "HIGH × CLEAR × HEAD",
+        tags: ["高音域", "透明感", "頭腔共鳴"],
+        palette: { bg1: "#E0F7FF", bg2: "#F3E8FF", accent: "#38BDF8", accentDark: "#0284C7", hair: "#7DD3FC", hairShade: "#38BDF8", outfit: "#FFFFFF", prop: "#F472B6" },
+        target: { High: 10, Mid: 3, Low: 0, Clear: 10, Airy: 3, Husky: 0, Head: 9, Chest: 2, Groove: 4, Ballad: 7 },
+        radar: [98, 96, 52, 62, 64],
+        description: "雑味の少ない基音とキラキラした高次倍音が自然に重なる、まさにクリスタルのような歌声です。サビで音程が跳ね上がっても喉が重くなりにくく、聴き手の視界を一気に開く爽快感があります。",
+        tips: "カラオケでは原曲キー～+1キーで透明感が最大限に輝きます。出だしの子音を少し軽やかに置くと、サビの突き抜け感がさらに際立ちます。"
+      },
+      {
+        id: "fuwari",
+        number: "02",
+        name: "フワリ",
+        catchphrase: "星屑のウィスパーエンジェル",
+        code: "HIGH × AIRY × HEAD",
+        tags: ["高音域", "息成分", "儚さ"],
+        palette: { bg1: "#F5ECFF", bg2: "#FFEBF3", accent: "#C084FC", accentDark: "#9333EA", hair: "#E9D5FF", hairShade: "#C084FC", outfit: "#FFF5FA", prop: "#FDE047" },
+        target: { High: 9, Mid: 4, Low: 0, Clear: 3, Airy: 10, Husky: 1, Head: 10, Chest: 1, Groove: 3, Ballad: 8 },
+        radar: [92, 74, 98, 42, 56],
+        description: "高音域にたっぷりの息成分が溶け合い、夜空の星屑みたいにふんわり漂うウィスパーボイス。地声とファルセットの境目が目立ちにくく、切なさや幻想的な世界観を一瞬で作れるのが最大の強みです。",
+        tips: "マイクを少し近めに持ち、息の音ごと拾ってもらうと魅力が倍増します。キーは原曲～+2キーで軽やかに浮遊させるのがおすすめです。"
+      },
+      {
+        id: "spark",
+        number: "03",
+        name: "スパーク",
+        catchphrase: "弾けるネオンハイトーン",
+        code: "HIGH × HUSKY × GROOVE",
+        tags: ["高音域", "エッジ感", "疾走感"],
+        palette: { bg1: "#FFF2D6", bg2: "#FFE4EC", accent: "#FF6B8B", accentDark: "#E11D48", hair: "#FDBA74", hairShade: "#FB7185", outfit: "#2B2342", prop: "#38BDF8" },
+        target: { High: 9, Mid: 4, Low: 0, Clear: 2, Airy: 1, Husky: 9, Head: 6, Chest: 7, Groove: 9, Ballad: 2 },
+        radar: [95, 58, 44, 88, 92],
+        description: "鋭いエッジと弾けるハイトーンが同居する、ネオンサインのようにエネルギッシュな歌声です。アップテンポなビートの上でも声が埋もれず、聴き手のアドレナリンを一気に引き上げます。",
+        tips: "高音で喉を押し上げすぎないよう、お腹の支えをリズムの拍に合わせるとラクに連発できます。原曲キーで思い切り弾けるのが正解です。"
+      },
+      {
+        id: "kanon",
+        number: "04",
+        name: "カノン",
+        catchphrase: "王道ハーモニーのメロディメーカー",
+        code: "MID × CLEAR × BALLAD",
+        tags: ["中音域", "王道クリア", "説得力"],
+        palette: { bg1: "#E4FBF5", bg2: "#EEF2FF", accent: "#2DD4BF", accentDark: "#0D9488", hair: "#5EEAD4", hairShade: "#14B8A6", outfit: "#FFFFFF", prop: "#FBBF24" },
+        target: { High: 4, Mid: 10, Low: 3, Clear: 10, Airy: 3, Husky: 1, Head: 5, Chest: 6, Groove: 3, Ballad: 10 },
+        radar: [72, 94, 58, 74, 62],
+        description: "日本人の耳に最も心地よく届く黄金の中音域に、澄んだ芯と安定したピッチを備えた王道ボーカルタイプ。歌詞の一文字一文字が自然に心へ届き、バラードから王道J-POPまで幅広く歌いこなせます。",
+        tips: "原曲キー～-1キーで最も豊かな響きが出ます。フレーズの頭を丁寧に置き、ロングトーンの最後だけ小さくビブラートを添えるとプロっぽい仕上がりになります。"
+      },
+      {
+        id: "beat",
+        number: "05",
+        name: "ビート",
+        catchphrase: "グルーヴ自在のポップスター",
+        code: "MID × CLEAR × GROOVE",
+        tags: ["中音域", "クリア", "リズム感"],
+        palette: { bg1: "#FFF8D6", bg2: "#E0F2FE", accent: "#FACC15", accentDark: "#CA8A04", hair: "#38BDF8", hairShade: "#0284C7", outfit: "#FFFBEB", prop: "#FF6B8B" },
+        target: { High: 4, Mid: 10, Low: 2, Clear: 9, Airy: 2, Husky: 2, Head: 4, Chest: 6, Groove: 10, Ballad: 2 },
+        radar: [74, 86, 46, 76, 98],
+        description: "輪郭のくっきりした声質と抜群のリズム感が掛け合わさった、生粋のポップスタータイプ。細かな音符やシンコペーションでも発音が濁らず、聴いているだけで自然と肩が揺れる楽しさを持っています。",
+        tips: "語尾を少し短めに切って休符（無音）を味わうと、グルーヴが一気にプロ仕様になります。原曲キーで軽快に駆け抜けましょう。"
+      },
+      {
+        id: "misty",
+        number: "06",
+        name: "ミスティ",
+        catchphrase: "夕暮れのシルキーボイス",
+        code: "MID × AIRY × BALLAD",
+        tags: ["中音域", "シルキー", "切ない余韻"],
+        palette: { bg1: "#FFE8DF", bg2: "#EFE8FF", accent: "#FB923C", accentDark: "#EA580C", hair: "#FDBA74", hairShade: "#C084FC", outfit: "#FFF7ED", prop: "#A78BFA" },
+        target: { High: 3, Mid: 10, Low: 4, Clear: 3, Airy: 10, Husky: 3, Head: 6, Chest: 4, Groove: 3, Ballad: 10 },
+        radar: [66, 72, 95, 54, 60],
+        description: "夕暮れの光みたいに柔らかく、シルクの手触りをした中音エアリーボイス。強く張り上げなくても切なさや体温がじんわり伝わり、聴き手の記憶の奥にそっと残る余韻を作れます。",
+        tips: "原曲キー～-1キーで、声量よりも「息の温度」を大切にして歌うと感動的な仕上がりになります。静かな部屋で聴きたくなる声の持ち主です。"
+      },
+      {
+        id: "chill",
+        number: "07",
+        name: "チル",
+        catchphrase: "夜風に乗るローファイシンガー",
+        code: "MID × AIRY × GROOVE",
+        tags: ["中音域", "メロウ", "レイドバック"],
+        palette: { bg1: "#E0F2FE", bg2: "#DCFCE7", accent: "#60A5FA", accentDark: "#2563EB", hair: "#93C5FD", hairShade: "#34D399", outfit: "#F8FAFC", prop: "#FDE047" },
+        target: { High: 3, Mid: 9, Low: 4, Clear: 3, Airy: 9, Husky: 3, Head: 5, Chest: 4, Groove: 9, Ballad: 4 },
+        radar: [64, 70, 90, 56, 91],
+        description: "夜風に揺れるカーテンみたいに心地よく、力を抜いたままグルーヴに乗れるローファイ＆メロウタイプ。ビートよりほんの一瞬だけ後ろに置く「レイドバック」が自然に決まり、お洒落な空気感をまとえます。",
+        tips: "頑張りすぎないのが一番のコツ。ソファに座って鼻歌を歌うくらいの脱力感と、原曲キー～-1キーが最高のバランスです。"
+      },
+      {
+        id: "blaze",
+        number: "08",
+        name: "ブレイズ",
+        catchphrase: "魂を揺らすロックヴォーカル",
+        code: "MID × HUSKY × CHEST",
+        tags: ["中音域", "ハスキー", "パワフル"],
+        palette: { bg1: "#FFE4E6", bg2: "#FEF3C7", accent: "#F43F5E", accentDark: "#BE123C", hair: "#FB7185", hairShade: "#E11D48", outfit: "#2B2342", prop: "#FACC15" },
+        target: { High: 4, Mid: 9, Low: 4, Clear: 1, Airy: 1, Husky: 10, Head: 2, Chest: 10, Groove: 7, Ballad: 5 },
+        radar: [76, 52, 42, 98, 82],
+        description: "胸声の厚い鳴りと熱いハスキー成分がぶつかり合う、ライブハウスの最前列みたいなロックヴォーカル。言葉に圧倒的な体温と説得力が宿り、サビの一撃で聴き手の心を震わせます。",
+        tips: "喉だけで絞ろうとせず、みぞおちの奥を下へ支えると何曲歌っても声が枯れにくくなります。原曲キー～-1キーで熱量を解放しましょう。"
+      },
+      {
+        id: "groovy",
+        number: "09",
+        name: "グルーヴィ",
+        catchphrase: "都会派ソウル・ファンクキャット",
+        code: "MID × HUSKY × GROOVE",
+        tags: ["中音域", "ソウルフル", "フェイク"],
+        palette: { bg1: "#F3E8FF", bg2: "#FEF9C3", accent: "#A855F7", accentDark: "#7E22CE", hair: "#C084FC", hairShade: "#7E22CE", outfit: "#1E1B4B", prop: "#2DD4BF" },
+        target: { High: 3, Mid: 9, Low: 5, Clear: 2, Airy: 3, Husky: 9, Head: 3, Chest: 8, Groove: 10, Ballad: 2 },
+        radar: [70, 56, 54, 84, 97],
+        description: "スモーキーな倍音と自在なリズム感が絡み合う、ネオン街に似合うソウル・ファンク系ボイス。しゃくりや細かなフェイクが嫌味なく決まり、同じメロディでも自分だけのグルーヴに染め上げられます。",
+        tips: "ベースラインをよく聴いて、低い音と噛み合わせるように歌うと色気とノリが一気に跳ね上がります。原曲キー～-1キーがベストです。"
+      },
+      {
+        id: "velvet",
+        number: "10",
+        name: "ベルベット",
+        catchphrase: "深く包み込むアンバーアルト",
+        code: "LOW × CLEAR × AIRY",
+        tags: ["低音域", "アルトの艶", "包容力"],
+        palette: { bg1: "#FEF3C7", bg2: "#EDE9FE", accent: "#D97706", accentDark: "#B45309", hair: "#F59E0B", hairShade: "#B45309", outfit: "#451A03", prop: "#FDE68A" },
+        target: { High: 0, Mid: 5, Low: 10, Clear: 8, Airy: 7, Husky: 2, Head: 3, Chest: 7, Groove: 3, Ballad: 9 },
+        radar: [48, 84, 78, 76, 62],
+        description: "琥珀色の紅茶みたいに深く穏やかで、聴く人を丸ごと包み込むアンバーアルト。低い音域でも音が潰れず、澄んだ輪郭と柔らかな空気感が同居する希少な声質です。",
+        tips: "カラオケでは遠慮せず-2～-3キー下げてみてください。自分の声の一番ゴージャスな響き帯が一気に目を覚まします。"
+      },
+      {
+        id: "noir",
+        number: "11",
+        name: "ノワール",
+        catchphrase: "色気と余韻のミッドナイトボイス",
+        code: "LOW × HUSKY × BALLAD",
+        tags: ["低音域", "スモーキー", "大人の色気"],
+        palette: { bg1: "#E9E5FF", bg2: "#FCE7F3", accent: "#8B5CF6", accentDark: "#5B21B6", hair: "#4C1D95", hairShade: "#2E1065", outfit: "#1E1B4B", prop: "#F472B6" },
+        target: { High: 0, Mid: 4, Low: 10, Clear: 1, Airy: 5, Husky: 10, Head: 2, Chest: 8, Groove: 4, Ballad: 9 },
+        radar: [44, 52, 74, 82, 68],
+        description: "深夜のジャズバーみたいに静かで濃密な、色気と余韻のミッドナイトボイス。低い声にスモーキーなかすれが溶け込み、たった一言歌い出しただけで部屋の空気を映画のワンシーンに変えます。",
+        tips: "声量を張り上げるより、マイクに近づいて低くささやくように歌うと圧倒的な色気が出ます。キーは-2～-4キーが黄金ゾーンです。"
+      },
+      {
+        id: "thunder",
+        number: "12",
+        name: "サンダー",
+        catchphrase: "大地を鳴らすディープベース",
+        code: "LOW × HUSKY × CHEST",
+        tags: ["低音域", "重厚チェスト", "存在感"],
+        palette: { bg1: "#DCFCE7", bg2: "#E0E7FF", accent: "#10B981", accentDark: "#047857", hair: "#34D399", hairShade: "#059669", outfit: "#0F172A", prop: "#FACC15" },
+        target: { High: 0, Mid: 3, Low: 10, Clear: 2, Airy: 1, Husky: 9, Head: 1, Chest: 10, Groove: 6, Ballad: 6 },
+        radar: [40, 56, 38, 99, 78],
+        description: "床からじんわり振動が伝わるような重厚な低音と、揺るぎない胸声のパワーを併せ持つディープベース。バンドの音圧や大人数の合唱の中でも、土台として圧倒的な存在感を放つ頼もしい声です。",
+        tips: "顎を引いて喉の奥を広く保つと、低音がさらに太く豊かに鳴ります。キーは-3～-5キー下げても迫力が落ちないのが大きな強みです。"
+      }
+    ];
+
+    /**
+     * 全12キャラそれぞれに「男性アーティスト5名」「女性アーティスト5名」「男性おすすめ曲5曲」「女性おすすめ曲5曲」を収録
+     */
+    const GENDER_RECOMMENDATIONS = {
+      sorane: {
+        maleArtists: [
+          { name: "大森元貴（Mrs. GREEN APPLE）", reason: "華やかで輝度の高いハイトーンの抜け感を楽しみやすい" },
+          { name: "大橋卓弥（スキマスイッチ）", reason: "真っ直ぐ空へ抜けるクリアな高音域の響きが好相性" },
+          { name: "増田貴久（NEWS）", reason: "高音でも角が立たないピュアな声の芯を活かせる" },
+          { name: "河村隆一", reason: "突き抜けるようなハイトーンの爽快感を存分に発揮できる" },
+          { name: "中島健人", reason: "澄んだ高音の伸びとスマートで明るい歌いまわしが合う" }
+        ],
+        femaleArtists: [
+          { name: "幾田りら", reason: "真っ直ぐ伸びる高音の芯と、澄み切った倍音の重なりが好相性" },
+          { name: "milet", reason: "クリアな高音域への滑らかな跳躍と、スケール感のある響きが活きる" },
+          { name: "手嶌葵", reason: "雑味のないピュアな音程感と繊細な頭腔共鳴が美しく映える" },
+          { name: "坂本真綾", reason: "透き通った高音の美しさと繊細なフレーズ表現がぴったり" },
+          { name: "Suara", reason: "澄み渡る高音の伸びと真っ直ぐなロングトーンが映える" }
+        ],
+        maleSongs: [
+          { title: "ライラック", artist: "Mrs. GREEN APPLE", tip: "高い音ほど口角を軽く上げて、明るい倍音をキープするのがコツ" },
+          { title: "全力少年", artist: "スキマスイッチ", tip: "サビの突き抜ける高音は胸に力を入れすぎず前へ飛ばして" },
+          { title: "Glass", artist: "河村隆一", tip: "ガラスのように澄んだ高音の伸びを丁寧に保ちましょう" },
+          { title: "weeeek", artist: "NEWS", tip: "明るい高音域を軽やかに弾ませると爽快感が出ます" },
+          { title: "夜空ノムコウ", artist: "SMAP", tip: "高音域でも言葉をはっきり立てると澄んだ響きになります" }
+        ],
+        femaleSongs: [
+          { title: "スパークル", artist: "幾田りら", tip: "サビ頭は額の少し上へ光を飛ばすイメージで軽やかに" },
+          { title: "群青", artist: "YOASOBI", tip: "跳ねるメロディでも母音を縦にそろえると透明感が崩れません" },
+          { title: "明日への手紙", artist: "手嶌葵", tip: "語尾の余韻を細く真っ直ぐ伸ばすと声の純度が際立ちます" },
+          { title: "晴る", artist: "ヨルシカ", tip: "Bメロからサビにかけて声のポジションを高めに保つと爽快です" },
+          { title: "プラチナ", artist: "坂本真綾", tip: "キラキラした高音フレーズを軽やかに歌いこなせます" }
+        ]
+      },
+      fuwari: {
+        maleArtists: [
+          { name: "草野マサムネ（スピッツ）", reason: "澄んだ空気を含んだハイトーンの透明感と浮遊感が抜群" },
+          { name: "米津玄師", reason: "息を含んだ繊細なハイトーンと浮遊感のある表現が合う" },
+          { name: "藤原基央（BUMP OF CHICKEN）", reason: "語りかけるような優しい息遣いと高音の柔らかさが好相性" },
+          { name: "小沢健二", reason: "ふわっと軽やかな息のニュアンスと優しい声色が映える" },
+          { name: "秋山黄色", reason: "繊細な息の揺らぎや淡いハイトーンの表現が活きる" }
+        ],
+        femaleArtists: [
+          { name: "ずっと真夜中でいいのに。（ACAね）", reason: "繊細な息混じりのハイトーンと裏声の切り替えがぴったり" },
+          { name: "カネコアヤノ", reason: "飾らない息遣いと高音に抜ける柔らかな揺らぎが活きる" },
+          { name: "Chara", reason: "甘さと儚さを帯びたウィスパーのニュアンスと相性抜群" },
+          { name: "羊文学（塩塚モエカ）", reason: "空気の層に溶け込むような浮遊感のある歌唱が映える" },
+          { name: "つじあやの", reason: "肩の力が抜けた軽やかな息混じりの高音が心地よい" }
+        ],
+        maleSongs: [
+          { title: "チェリー", artist: "スピッツ", tip: "高い音でも力まず、風に乗せるように軽く歌って" },
+          { title: "天体観測", artist: "BUMP OF CHICKEN", tip: "息を少し混ぜた優しい声からサビへ自然に繋ぎましょう" },
+          { title: "まちがいさがし", artist: "菅田将暉", tip: "語尾の息をそっと抜くと儚く優しい余韻が生まれます" },
+          { title: "今夜はブギー・バック", artist: "小沢健二 feat. スチャダラパー", tip: "軽やかな息遣いで肩の力を抜いて楽しむのがコツ" },
+          { title: "打上花火", artist: "DAOKO×米津玄師", tip: "ふわっと浮くような高音の響きを大切に歌いましょう" }
+        ],
+        femaleSongs: [
+          { title: "秒針を噛む", artist: "ずっと真夜中でいいのに。", tip: "サビの裏声は当てにいかず、息を吐く流れに音程を乗せて" },
+          { title: "光るとき", artist: "羊文学", tip: "ロングトーンの後半で少し息を増やすと幻想的な余韻が生まれます" },
+          { title: "やさしい気持ち", artist: "Chara", tip: "語尾をそっとため息のように抜くと可愛さと切なさが両立します" },
+          { title: "花に亡霊", artist: "ヨルシカ", tip: "Aメロをささやくように入ることで、サビの淡い広がりが引き立ちます" },
+          { title: "風になる", artist: "つじあやの", tip: "肩の力を抜いて鼻腔に軽く息を通すと心地よい浮遊感が出ます" }
+        ]
+      },
+      spark: {
+        maleArtists: [
+          { name: "Official髭男dism（藤原聡）", reason: "弾むリズム感と熱量ある高音の伸びが気持ちよくハマる" },
+          { name: "Vaundy", reason: "エッジの効いたアタックと自在なテンション切替が映える" },
+          { name: "T.M.Revolution（西川貴教）", reason: "突き抜けるハイトーンとパワフルな疾走感が抜群に合う" },
+          { name: "北村匠海（DISH//）", reason: "エモーショナルな高音と熱いロック感が好相性" },
+          { name: "yama", reason: "鋭く伸びるハイトーンとクールな疾走感が映える" }
+        ],
+        femaleArtists: [
+          { name: "Ado", reason: "鋭いエッジとハイトーンの瞬発力、緩急の落差を活かせる" },
+          { name: "LiSA", reason: "疾走感のあるロックビートに負けない突き抜け感が好相性" },
+          { name: "YOASOBI（ikura）", reason: "速いテンポでも高音を軽快に飛ばす瞬発力が合う" },
+          { name: "東京事変（椎名林檎）", reason: "鋭いエッジとドラマチックなハイトーンが映える" },
+          { name: "中川翔子", reason: "明るいハイトーンと元気いっぱいの疾走感がぴったり" }
+        ],
+        maleSongs: [
+          { title: "ミックスナッツ", artist: "Official髭男dism", tip: "跳ねる裏拍に腰で乗りながら歌うと高音の力みが抜けます" },
+          { title: "怪獣の花唄", artist: "Vaundy", tip: "サビは少しハスキーな熱を残しつつ前へ飛ばすと最高に爽快です" },
+          { title: "HOT LIMIT", artist: "T.M.Revolution", tip: "リズムの頭を鋭く置いて一気に駆け抜けましょう" },
+          { title: "猫", artist: "DISH//", tip: "高音域の感情の盛り上げ方が声の熱量とよく合います" },
+          { title: "春を告げる", artist: "yama", tip: "キレのある発音と高い音の伸びを意識するとカッコよく決まります" }
+        ],
+        femaleSongs: [
+          { title: "唱", artist: "Ado", tip: "子音を弾くように発音すると、速いビートでも声が前に飛びます" },
+          { title: "紅蓮華", artist: "LiSA", tip: "サビ前のブレスを短く深く吸うと、頭の高音が一発で決まります" },
+          { title: "アイドル", artist: "YOASOBI", tip: "パートごとに声の明るさとエッジを切り替えると主役感が出ます" },
+          { title: "群青日和", artist: "東京事変", tip: "エッジの効いた歌い出しで一気に世界観を掴みましょう" },
+          { title: "空色デイズ", artist: "中川翔子", tip: "明るいハイトーンを思い切り空へ放つように歌って" }
+        ]
+      },
+      kanon: {
+        maleArtists: [
+          { name: "back number（清水依与吏）", reason: "言葉の輪郭がくっきり届く誠実な中音ボイスが映える" },
+          { name: "秦基博", reason: "鋼と硝子を併せ持つようなクリアで温かい中域が好相性" },
+          { name: "小田和正", reason: "澄み切った中音域の美しさと真っ直ぐな説得力が合う" },
+          { name: "優里", reason: "耳馴染みの良い中音域で感情を丁寧に届ける表現が活きる" },
+          { name: "平井堅", reason: "滑らかなメロディラインと安定した中音域が映える" }
+        ],
+        femaleArtists: [
+          { name: "宇多田ヒカル", reason: "中音域の豊かな芯と、メロディラインを美しく描く安定感が合う" },
+          { name: "あいみょん", reason: "等身大の歌詞を真っ直ぐ届ける王道のメロディ表現が活きる" },
+          { name: "西野カナ", reason: "親しみやすい中音域とストレートな感情表現がぴったり" },
+          { name: "いきものがかり（吉岡聖恵）", reason: "伸びやかで真っ直ぐな中音域が王道J-POPに映える" },
+          { name: "手嶌葵", reason: "丁寧な音程感と素直な言葉の届け方が美しく合う" }
+        ],
+        maleSongs: [
+          { title: "水平線", artist: "back number", tip: "一音ごとの音程を丁寧に繋ぐレガートが声の誠実さを引き立てます" },
+          { title: "ひまわりの約束", artist: "秦基博", tip: "母音を丸く整えると、聴き手を包み込む王道の温かさが出ます" },
+          { title: "ラブ・ストーリーは突然に", artist: "小田和正", tip: "澄んだ中音域を真っ直ぐ前へ届ける意識で歌いましょう" },
+          { title: "ベテルギウス", artist: "優里", tip: "サビのメロディを丁寧に伸ばすと温かみが増します" },
+          { title: "キミはともだち", artist: "平井堅", tip: "優しい中音域で言葉ひとつひとつを大切に紡いで" }
+        ],
+        femaleSongs: [
+          { title: "First Love", artist: "宇多田ヒカル", tip: "サビは叫ばず、中音域の豊かな響きを横へ広げる意識で歌って" },
+          { title: "マリーゴールド", artist: "あいみょん", tip: "サビの語尾を少しだけ明るく保つとノスタルジックに響きます" },
+          { title: "トリセツ", artist: "西野カナ", tip: "明るく素直な中音域を活かして楽しく歌いましょう" },
+          { title: "ありがとう", artist: "いきものがかり", tip: "感謝の気持ちを込めてフレーズの頭を丁寧に置いて" },
+          { title: "明日への手紙", artist: "手嶌葵", tip: "静かな伴奏の上で一音ずつ丁寧に響かせると感動的です" }
+        ]
+      },
+      beat: {
+        maleArtists: [
+          { name: "星野源", reason: "言葉の歯切れ良さと、跳ねるビートを乗りこなす軽やかさが抜群" },
+          { name: "imase", reason: "ポップでキャッチーなメロディを軽快に転がすセンスが映える" },
+          { name: "Da-iCE（花村想太）", reason: "クリアな音色とタイトなリズム感の気持ちよさを活かせる" },
+          { name: "菅田将暉", reason: "ポップなリズムに乗せる軽快さと表情の豊かさが合う" },
+          { name: "サカナクション（山口一郎）", reason: "反復するビートに言葉をシャープに乗せる感覚が好相性" }
+        ],
+        femaleArtists: [
+          { name: "緑黄色社会（長屋晴子）", reason: "明るく芯のある中音域と、弾むメロディの推進力が好相性" },
+          { name: "Perfume", reason: "クリアな音色とタイトなリズム感の気持ちよさを存分に活かせる" },
+          { name: "ano", reason: "ポップでキュートな声の輪郭とリズムの軽やかさが映える" },
+          { name: "大塚愛", reason: "弾けるような明るさとキャッチーなメロディ感がぴったり" },
+          { name: "aiko", reason: "生き生きとしたリズム感とコロコロ変わる表情が魅力的" }
+        ],
+        maleSongs: [
+          { title: "恋", artist: "星野源", tip: "「ん」「っ」の小さなリズムを口元で弾ませると一気に踊れる歌になります" },
+          { title: "NIGHT DANCER", artist: "imase", tip: "裏拍に軽く頷きながら力を抜いて歌うと都会的なノリが出ます" },
+          { title: "スターマイン", artist: "Da-iCE", tip: "リズミカルな掛け合いやキレのある発音を楽しみましょう" },
+          { title: "さよならエレジー", artist: "菅田将暉", tip: "軽快なビートに乗って言葉を弾ませるように歌って" },
+          { title: "新宝島", artist: "サカナクション", tip: "同じ音の連打を少しずつ前へ押し出すとライブ感が生まれます" }
+        ],
+        femaleSongs: [
+          { title: "Mela!", artist: "緑黄色社会", tip: "サビの跳躍で重心を下に置くと、明るさとキレが両立します" },
+          { title: "ポリリズム", artist: "Perfume", tip: "クリアな発音でビートにピタッと合わせると気持ちよく決まります" },
+          { title: "ちゅ、多様性。", artist: "ano", tip: "ポップな声の明るさとリズムの跳ね感を思い切り楽しんで" },
+          { title: "さくらんぼ", artist: "大塚愛", tip: "笑顔をキープして軽快に歌うとハッピーな空気になります" },
+          { title: "花火", artist: "aiko", tip: "細かなリズムの揺れを自然体で楽しむと魅力が出ます" }
+        ]
+      },
+      misty: {
+        maleArtists: [
+          { name: "優里", reason: "息混じりの優しいAメロから感情を滲ませる流れが活きる" },
+          { name: "清水翔太", reason: "切なさを帯びたシルキーな中音と滑らかな歌いまわしが合う" },
+          { name: "大橋卓弥（スキマスイッチ）", reason: "柔らかい息遣いと温かい中音バラードの相性が抜群" },
+          { name: "徳永英明", reason: "繊細な息のニュアンスと切ないバラード表現が映える" },
+          { name: "堂本剛", reason: "柔らかな空気感と繊細な感情の滲ませ方が好相性" }
+        ],
+        femaleArtists: [
+          { name: "Aimer", reason: "息と繊細な倍音が織りなす、夕暮れのような深い余韻が好相性" },
+          { name: "ヨルシカ（suis）", reason: "文学的で透明感のあるシルキーな中音表現がぴったり" },
+          { name: "JUJU", reason: "空気を含んだ大人の切なさと滑らかなレガートが映える" },
+          { name: "HY（仲宗根泉）", reason: "切なさを抱えた優しい中音域と感情の余韻が合う" },
+          { name: "鬼束ちひろ", reason: "繊細で儚い空気感とドラマチックな余韻が魅力的" }
+        ],
+        maleSongs: [
+          { title: "ドライフラワー", artist: "優里", tip: "1番は声量を抑えて語りかけるように歌うと後半の感情が際立ちます" },
+          { title: "レイニーブルー", artist: "徳永英明", tip: "息を少し含んだ優しい声で切ない余韻を丁寧に描いて" },
+          { title: "君が好き", artist: "清水翔太", tip: "言葉を急がず、シルキーな響きを滑らかに繋ぎましょう" },
+          { title: "奏（かなで）", artist: "スキマスイッチ", tip: "温かく寄り添うような中音域でサビを優しく届けて" },
+          { title: "愛のかたまり", artist: "KinKi Kids", tip: "柔らかな息遣いで甘く切ない世界観を表現してみて" }
+        ],
+        femaleSongs: [
+          { title: "カタオモイ", artist: "Aimer", tip: "サビの頭で息をふんわり混ぜると、愛おしさと切なさが一気に溢れます" },
+          { title: "ただ君に晴れ", artist: "ヨルシカ", tip: "夕方を思い浮かべて少し丸い母音で歌うと声の質感にぴったり合います" },
+          { title: "やさしさで溢れるように", artist: "JUJU", tip: "語尾の息を止めずにフェードアウトさせると極上の余韻になります" },
+          { title: "366日", artist: "HY", tip: "苦しくなるほど力まず、胸の奥から息と一緒に想いを吐き出して" },
+          { title: "月光", artist: "鬼束ちひろ", tip: "静かな入りから少しずつ息と感情を膨らませると印象的です" }
+        ]
+      },
+      chill: {
+        maleArtists: [
+          { name: "Vaundy", reason: "肩の力が抜けたメロウなフロウと心地よいグルーヴが好相性" },
+          { name: "Nulbarich（JQ）", reason: "英語と日本語を滑らかに繋ぐチルな空気感が活きる" },
+          { name: "Suchmos（YONCE）", reason: "脱力したクールさと夜風に合うグルーヴ感が映える" },
+          { name: "キリンジ（堀込泰行）", reason: "お洒落でレイドバックした心地よいリズム感が合う" },
+          { name: "田島貴男（Original Love）", reason: "ゆったり揺れるビートに溶けるメロウな歌い方が好相性" }
+        ],
+        femaleArtists: [
+          { name: "iri", reason: "クールな浮遊感と夜の街に溶け込むビート感がぴったり" },
+          { name: "Chilli Beans.", reason: "力の抜けたキュートさとLo-Fiなリズム感が映える" },
+          { name: "eill", reason: "メロウで心地よいグルーヴと柔らかな声色が好相性" },
+          { name: "UA", reason: "力を抜いた心地よい空気感と自然な揺らぎが魅力" },
+          { name: "松原みき", reason: "夜風に似合うメロウなシティポップの揺れが合う" }
+        ],
+        maleSongs: [
+          { title: "東京フラッシュ", artist: "Vaundy", tip: "拍のジャストよりほんの少し遅れて乗るつもりで歌うと色気が出ます" },
+          { title: "NEW ERA", artist: "Nulbarich", tip: "力を抜いてゆったり揺れながらメロウな音を楽しみましょう" },
+          { title: "エイリアンズ", artist: "キリンジ", tip: "夜の散歩をイメージして、穏やかな息遣いで歌ってみて" },
+          { title: "MINT", artist: "Suchmos", tip: "肩の力を落として自然体のリズムで歌うのがコツ" },
+          { title: "接吻", artist: "Original Love", tip: "ゆったりしたリズムの上で息の余韻を長く楽しんでみて" }
+        ],
+        femaleSongs: [
+          { title: "Wonderland", artist: "iri", tip: "息を多めに含みながら低めの重心で揺れると最高にお洒落です" },
+          { title: "lemonade", artist: "Chilli Beans.", tip: "言葉の角を取って丸く繋ぐと心地よいチル感が生まれます" },
+          { title: "フィナーレ。", artist: "eill", tip: "力を抜いた柔らかな声でメロウなビートに溶け込ませて" },
+          { title: "丸ノ内サディスティック", artist: "椎名林檎", tip: "鼻腔に軽く息を逃がしながら気だるく歌うと雰囲気が抜群に出ます" },
+          { title: "真夜中のドア～stay with me", artist: "松原みき", tip: "落ち着いたテンポで心地よいグルーヴを味わってみて" }
+        ]
+      },
+      blaze: {
+        maleArtists: [
+          { name: "ONE OK ROCK（Taka）", reason: "胸声の爆発力とエッジの効いたエモーショナルな表現が合う" },
+          { name: "MY FIRST STORY（Hiro）", reason: "切迫感と熱量を帯びたロックな声の立ち上がりが好相性" },
+          { name: "宮本浩次（エレファントカシマシ）", reason: "魂を剥き出しにするような熱い胸声と存在感が抜群" },
+          { name: "HYDE", reason: "ハスキーな色気と芯のあるロックボーカルの表現力が映える" },
+          { name: "長渕剛", reason: "太い胸の響きと力強いメッセージ性が好相性" }
+        ],
+        femaleArtists: [
+          { name: "Superfly（越智志帆）", reason: "大地を突き抜けるようなソウルフルでパワフルな中音域が活きる" },
+          { name: "アイナ・ジ・エンド", reason: "唯一無二のハスキーな質感と剥き出しの感情表現が映える" },
+          { name: "MISIA", reason: "圧倒的な声量と胸を揺さぶるソウルフルな響きが合う" },
+          { name: "絢香", reason: "太く芯のある中音域と力強い感情表現が好相性" },
+          { name: "相川七瀬", reason: "ストレートでパワフルなロックボーカルの爽快感が映える" }
+        ],
+        maleSongs: [
+          { title: "Wherever you are", artist: "ONE OK ROCK", tip: "静かな序盤でも胸の響きを絶やさないと、大サビの爆発力が倍増します" },
+          { title: "完全感覚Dreamer", artist: "ONE OK ROCK", tip: "ブレスを短く鋭く取ることで疾走感とパワーが途切れません" },
+          { title: "今宵の月のように", artist: "エレファントカシマシ", tip: "飾らず真っ直ぐ、胸の奥から熱い言葉を届けて" },
+          { title: "HONEY", artist: "L'Arc～en～Ciel", tip: "力強い中音域でサビを伸びやかに歌い切りましょう" },
+          { title: "乾杯", artist: "長渕剛", tip: "どっしりとした重心で気持ちを込めて歌うと迫力が出ます" }
+        ],
+        femaleSongs: [
+          { title: "愛をこめて花束を", artist: "Superfly", tip: "口を縦に大きく開けて胸の共鳴を真っ直ぐ前へ届けて" },
+          { title: "タマシイレボリューション", artist: "Superfly", tip: "語尾を力強く弾き切ると圧倒的なカタルシスが生まれます" },
+          { title: "アイコトバ", artist: "アイナ・ジ・エンド", tip: "ハスキーな掠れを隠さず、そのまま感情の色として響かせて" },
+          { title: "Everything", artist: "MISIA", tip: "胸から湧き上がる豊かな響きでサビを包み込むように歌って" },
+          { title: "三日月", artist: "絢香", tip: "芯のある中音域を活かしてエモーショナルに歌い上げましょう" }
+        ]
+      },
+      groovy: {
+        maleArtists: [
+          { name: "藤井 風", reason: "ソウルフルなコブシ・フェイクと都会的なグルーヴ感が抜群に合う" },
+          { name: "久保田利伸", reason: "ファンキーなリズムの跳ね方とスモーキーな中音域が好相性" },
+          { name: "Suchmos（YONCE）", reason: "クールで艶のある低中音とストリートのノリが映える" },
+          { name: "SIRUP", reason: "R&Bの滑らかなリズム感とエッジの使い分けが活きる" },
+          { name: "山下達郎", reason: "抜群のリズムキープと艶のあるボーカルワークが好相性" }
+        ],
+        femaleArtists: [
+          { name: "MISIA", reason: "グルーヴに乗るソウルフルな節回しと豊かな表現力が合う" },
+          { name: "JUJU", reason: "大人のリズム感とスモーキーな艶のある歌いまわしが映える" },
+          { name: "竹内まりや", reason: "心地よいシティポップのグルーヴと温かな艶が好相性" },
+          { name: "AI", reason: "ソウルフルでグルーヴィなリズム感とハスキーな温かさが合う" },
+          { name: "椎名林檎", reason: "独特のグルーヴ感と艶やかなニュアンスが魅力的" }
+        ],
+        maleSongs: [
+          { title: "きらり", artist: "藤井 風", tip: "サビの細かい音の揺れを肩の力を抜いて楽しむと最高にグルーヴィです" },
+          { title: "LA・LA・LA LOVE SONG", artist: "久保田利伸", tip: "リズムの頭を軽く弾ませ、語尾に小さなフェイクを添えてみて" },
+          { title: "STAY TUNE", artist: "Suchmos", tip: "ベースに合わせて少し低い重心でクールに言い切るのがコツ" },
+          { title: "LOOP", artist: "SIRUP", tip: "地声と裏声の切り替えに少し息を混ぜると都会的な艶が出ます" },
+          { title: "RIDE ON TIME", artist: "山下達郎", tip: "跳ねるビートに身を任せて爽快かつグルーヴィに歌って" }
+        ],
+        femaleSongs: [
+          { title: "プラスティック・ラブ", artist: "竹内まりや", tip: "シティポップの4つ打ちに軽く揺られながら大人っぽく歌って" },
+          { title: "Story", artist: "AI", tip: "ソウルフルなリズム感を大切に、感情を込めて歌いましょう" },
+          { title: "罪と罰", artist: "椎名林檎", tip: "グルーヴに身を預けつつ、語尾のニュアンスを楽しんで" },
+          { title: "つつみ込むように…", artist: "MISIA", tip: "軽快なR&Bビートの上で語尾のフェイクを楽しんで" },
+          { title: "明日がくるなら", artist: "JUJU with JAY'ED", tip: "ビートの裏拍を意識すると大人っぽいグルーヴが出ます" }
+        ]
+      },
+      velvet: {
+        maleArtists: [
+          { name: "平井堅", reason: "滑らかに包み込む深い響きと繊細な息のコントロールが活きる" },
+          { name: "徳永英明", reason: "落ち着いた低中音の温かさと優しい包容力が好相性" },
+          { name: "玉置浩二", reason: "深く豊かな声の響きと圧倒的な包容力が映える" },
+          { name: "桑田佳祐", reason: "温かみのある低中音と親しみやすい深い響きが合う" },
+          { name: "山崎まさよし", reason: "落ち着いた声の質感と穏やかな物語性が好相性" }
+        ],
+        femaleArtists: [
+          { name: "中島みゆき", reason: "深く豊かな低中音の包容力と、言葉に重みを与える響きが合う" },
+          { name: "今井美樹", reason: "澄んだ優しさと落ち着いたアルトの品格が美しく映える" },
+          { name: "安藤裕子", reason: "温度のある深い声色と物語を紡ぐ表現力が好相性" },
+          { name: "一青窈", reason: "穏やかで深い包容力と澄んだ響きが魅力的" },
+          { name: "竹内まりや", reason: "落ち着いた低中音の安定感と温かな響きが映える" }
+        ],
+        maleSongs: [
+          { title: "瞳をとじて", artist: "平井堅", tip: "キーを自分仕様に合わせて、低音の温かさと高音の柔らかさを対比させて" },
+          { title: "いとしのエリー", artist: "サザンオールスターズ", tip: "温かく落ち着いた低中音で優しく歌い上げましょう" },
+          { title: "One more time, One more chance", artist: "山崎まさよし", tip: "静かな低音の響きを大切に、噛み締めるように歌って" },
+          { title: "メロディー", artist: "玉置浩二", tip: "深い包容力を活かしてフレーズを丁寧に繋ぎましょう" },
+          { title: "壊れかけのRadio", artist: "徳永英明", tip: "落ち着いたテンポで声の深みを味わうように歌って" }
+        ],
+        femaleSongs: [
+          { title: "糸", artist: "中島みゆき", tip: "低いAメロを急がず、胸の中でゆっくり鳴らしてから言葉を置いて" },
+          { title: "PRIDE", artist: "今井美樹", tip: "穏やかなテンポに身を預け、母音をふっくら丸く響かせると絶品です" },
+          { title: "ハナミズキ", artist: "一青窈", tip: "フレーズの間にある静けさを味わうと、声の包容力がさらに際立ちます" },
+          { title: "楓", artist: "スピッツ", tip: "-2キー前後にすると低音の艶が美しく浮かび上がります" },
+          { title: "駅", artist: "竹内まりや", tip: "落ち着いたアルトの響きで物語を静かに紡いでみて" }
+        ]
+      },
+      noir: {
+        maleArtists: [
+          { name: "福山雅治", reason: "低く落ち着いた胸の響きと、大人の余裕ある余韻が好相性" },
+          { name: "安全地帯（玉置浩二）", reason: "息とハスキーが溶け合う深い表現力と色気が活きる" },
+          { name: "大橋トリオ", reason: "深夜の空気に溶けるスモーキーで優しい低音が映える" },
+          { name: "原田真二", reason: "大人の色気と深みのある夜のムードが魅力的" },
+          { name: "GACKT", reason: "低く艶やかな声質とドラマチックな大人の色気が合う" }
+        ],
+        femaleArtists: [
+          { name: "椎名林檎", reason: "濃密な色気とエッジの効いた語尾処理が声質にぴったり" },
+          { name: "中森明菜", reason: "低音のスモーキーな艶と切ない大人の表現力が抜群" },
+          { name: "工藤静香", reason: "ハスキーでクールな響きと大人の色気が好相性" },
+          { name: "JUJU", reason: "夜のムードに溶け込むスモーキーで艶やかな歌声が合う" },
+          { name: "松原みき", reason: "落ち着いた低音と大人っぽい余韻が魅力的" }
+        ],
+        maleSongs: [
+          { title: "桜坂", artist: "福山雅治", tip: "マイクに近づき、胸の奥で鳴る低い振動をそのまま届けるイメージで" },
+          { title: "ワインレッドの心", artist: "安全地帯", tip: "息を少し多めに混ぜた低音で、急がず余韻を引きずるように歌って" },
+          { title: "タイム・トラベル", artist: "原田真二", tip: "夜のドライブを思い浮かべて、少し低く囁くように入ると最高です" },
+          { title: "December", artist: "GACKT", tip: "低く落ち着いた声の艶を活かして大人のムードを出して" },
+          { title: "HONEY", artist: "大橋トリオ", tip: "声量を抑えてスモーキーな余韻をじっくり味わいましょう" }
+        ],
+        femaleSongs: [
+          { title: "ギブス", artist: "椎名林檎", tip: "低い音程の語尾にわずかなかすれを残すと映画のような雰囲気が出ます" },
+          { title: "飾りじゃないのよ涙は", artist: "中森明菜", tip: "低音のスモーキーなニュアンスを活かして芯のある歌い方に" },
+          { title: "真夜中のドア～stay with me", artist: "松原みき", tip: "落ち着いたテンポで大人の切なさとグルーヴを同時に味わえます" },
+          { title: "MUGO・ん…色っぽい", artist: "工藤静香", tip: "ハスキーな声色とクールなリズム感で大人っぽく決めて" },
+          { title: "この夜を止めてよ", artist: "JUJU", tip: "夜の切なさを帯びた低い声の響きを丁寧に繋ぎましょう" }
+        ]
+      },
+      thunder: {
+        maleArtists: [
+          { name: "King Gnu（常田大希）", reason: "重厚な低域のうねりと存在感のあるエッジが活きる" },
+          { name: "桐谷健太", reason: "大地に根を張ったような太く真っ直ぐな低中音が好相性" },
+          { name: "ゴスペラーズ（酒井雄二）", reason: "ハーモニー全体を支える豊かなベースラインの鳴りが映える" },
+          { name: "井上陽水", reason: "唯一無二の深い響きと堂々たる声の存在感がぴったり" },
+          { name: "さだまさし", reason: "太く安定した低中音の説得力と豊かな語り口が合う" }
+        ],
+        femaleArtists: [
+          { name: "中島みゆき", reason: "重厚な低音域の芯と揺るぎない存在感が好相性" },
+          { name: "和田アキ子", reason: "大地を揺らすような太い胸声と圧倒的な存在感が抜群" },
+          { name: "島津亜矢", reason: "力強く太い低中音から伸びる圧倒的な声の厚みが映える" },
+          { name: "八代亜紀", reason: "重厚な低音の安定感と聴き手を惹きつける存在感がある" },
+          { name: "美空ひばり", reason: "豊かな低域の響きと揺るぎない説得力が際立つ" }
+        ],
+        maleSongs: [
+          { title: "一途", artist: "King Gnu", tip: "低いリフに合わせて胸の奥から太いアタックをぶつけると爽快です" },
+          { title: "海の声", artist: "浦島太郎（桐谷健太）", tip: "一音一音を大地に置くように深く鳴らすと聴き手の胸に響きます" },
+          { title: "少年時代", artist: "井上陽水", tip: "力まず喉の奥を広く開けるだけで、深みのある名演になります" },
+          { title: "ひとり", artist: "ゴスペラーズ", tip: "低い音を急いで切らず、豊かな倍音を最後まで保って歌って" },
+          { title: "白日", artist: "King Gnu", tip: "キーを-3前後にして低音パートの重厚さを主役に据えると圧巻です" }
+        ],
+        femaleSongs: [
+          { title: "時代", artist: "中島みゆき", tip: "重厚な低音域を土台にして、力強く前へ進みましょう" },
+          { title: "古い日記", artist: "和田アキ子", tip: "太く堂々とした声の鳴りでリズムに乗って歌うと圧巻です" },
+          { title: "地上の星", artist: "中島みゆき", tip: "胸の奥から太く響かせることで圧倒的なスケールの歌になります" },
+          { title: "舟唄", artist: "八代亜紀", tip: "落ち着いた低い音域で言葉をじっくり届けてみて" },
+          { title: "川の流れのように", artist: "美空ひばり", tip: "太く温かな低音の響きを活かして真っ直ぐ歌いましょう" }
+        ]
+      }
+    };
+
+    CHARACTERS.forEach((char) => {
+      const rec = GENDER_RECOMMENDATIONS[char.id];
+      char.maleArtists = rec.maleArtists;
+      char.femaleArtists = rec.femaleArtists;
+      char.maleSongs = rec.maleSongs;
+      char.femaleSongs = rec.femaleSongs;
+    });
+
+    /**
+     * 各キャラクター専用のポップで可愛いオリジナルSVGイラストを生成
+     */
+    function renderCharacterSVG(char, sizeClass = "w-44 h-44 sm:w-52 sm:h-52") {
+      const p = char.palette;
+      const uid = `char-${char.id}-${Math.random().toString(36).slice(2, 7)}`;
+
+      const hairShapes = {
+        sorane: `
+          <path d="M46 106 C38 62, 68 34, 100 34 C132 34, 162 62, 154 106 L160 152 C148 144, 142 134, 140 120 L60 120 C58 134, 52 144, 40 152 Z" fill="${p.hairShade}" />
+          <path d="M52 98 C50 56, 74 38, 100 38 C126 38, 150 56, 148 98 C134 80, 118 76, 100 84 C82 76, 66 80, 52 98 Z" fill="${p.hair}" />
+          <circle cx="48" cy="74" r="11" fill="${p.prop}" stroke="#2B2342" stroke-width="3.5" />
+          <circle cx="152" cy="74" r="11" fill="${p.prop}" stroke="#2B2342" stroke-width="3.5" />
+        `,
+        fuwari: `
+          <path d="M42 110 C34 62, 62 32, 100 32 C138 32, 166 62, 158 110 C166 132, 154 152, 138 148 L62 148 C46 152, 34 132, 42 110 Z" fill="${p.hairShade}" />
+          <path d="M50 96 C52 54, 76 38, 100 38 C124 38, 148 54, 150 96 C138 84, 122 86, 112 78 C98 88, 84 86, 72 78 C64 86, 56 88, 50 96 Z" fill="${p.hair}" />
+          <path d="M100 22 L104 32 L115 33 L106 39 L109 49 L100 43 L91 49 L94 39 L85 33 L96 32 Z" fill="${p.prop}" stroke="#2B2342" stroke-width="2.5" />
+        `,
+        spark: `
+          <path d="M44 102 L34 78 L52 70 L46 46 L72 52 L88 28 L104 46 L128 30 L132 54 L158 48 L148 72 L166 82 L152 104 Z" fill="${p.hairShade}" stroke="#2B2342" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M52 96 C54 58, 76 42, 100 42 C124 42, 146 58, 148 96 L128 76 L112 88 L98 70 L82 88 L68 74 Z" fill="${p.hair}" />
+        `,
+        kanon: `
+          <path d="M46 106 C42 58, 70 34, 100 34 C130 34, 158 58, 154 106 C154 134, 146 146, 134 146 L66 146 C54 146, 46 134, 46 106 Z" fill="${p.hairShade}" />
+          <path d="M52 96 C54 54, 76 38, 100 38 C124 38, 146 54, 148 96 C132 76, 112 72, 100 78 C88 72, 68 76, 52 96 Z" fill="${p.hair}" />
+          <rect x="132" y="54" width="18" height="7" rx="3.5" transform="rotate(24 132 54)" fill="${p.prop}" stroke="#2B2342" stroke-width="2.5" />
+        `,
+        beat: `
+          <path d="M48 98 C46 56, 72 36, 100 36 C128 36, 154 56, 152 98 L142 114 L58 114 Z" fill="${p.hairShade}" />
+          <path d="M54 58 C66 36, 128 32, 148 56 L166 64 C144 68, 126 66, 106 62 Z" fill="${p.prop}" stroke="#2B2342" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M54 94 C56 62, 76 48, 100 48 C124 48, 144 62, 146 94 C132 78, 118 76, 100 82 C82 76, 68 78, 54 94 Z" fill="${p.hair}" />
+        `,
+        misty: `
+          <path d="M44 108 C38 60, 68 34, 100 34 C132 34, 162 60, 156 108 C156 138, 144 152, 130 148 L70 148 C56 152, 44 138, 44 108 Z" fill="${p.hairShade}" />
+          <path d="M52 98 C54 56, 76 38, 100 38 C124 38, 146 56, 148 98 C126 72, 92 72, 52 98 Z" fill="${p.hair}" />
+          <path d="M62 46 A12 12 0 1 0 78 62 A9 9 0 1 1 62 46 Z" fill="#FDE047" stroke="#2B2342" stroke-width="2.5" />
+        `,
+        chill: `
+          <path d="M48 104 C44 60, 70 36, 100 36 C130 36, 156 60, 152 104 L144 134 L56 134 Z" fill="${p.hairShade}" />
+          <path d="M54 68 C58 34, 142 34, 146 68 Z" fill="#60A5FA" stroke="#2B2342" stroke-width="3.5" />
+          <circle cx="100" cy="34" r="9" fill="#FFFDFB" stroke="#2B2342" stroke-width="3" />
+          <path d="M54 94 C58 70, 78 64, 100 68 C122 64, 142 70, 146 94 C130 82, 114 82, 100 86 C86 82, 70 82, 54 94 Z" fill="${p.hair}" />
+        `,
+        blaze: `
+          <path d="M42 104 L36 74 L54 64 L52 40 L82 46 L100 26 L118 46 L148 40 L146 64 L164 74 L158 104 L146 136 L54 136 Z" fill="${p.hairShade}" stroke="#2B2342" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M52 94 C54 58, 76 42, 100 42 C124 42, 146 58, 148 94 L126 72 L100 86 L74 72 Z" fill="${p.hair}" />
+        `,
+        groovy: `
+          <polygon points="56,58 46,28 78,44" fill="${p.hairShade}" stroke="#2B2342" stroke-width="3.5" stroke-linejoin="round" />
+          <polygon points="144,58 154,28 122,44" fill="${p.hairShade}" stroke="#2B2342" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M46 106 C42 58, 70 36, 100 36 C130 36, 158 58, 154 106 L146 138 L54 138 Z" fill="${p.hairShade}" />
+          <path d="M52 94 C54 56, 76 40, 100 40 C124 40, 146 56, 148 94 C130 78, 114 78, 100 84 C86 78, 70 78, 52 94 Z" fill="${p.hair}" />
+        `,
+        velvet: `
+          <path d="M42 112 C36 62, 66 34, 100 34 C134 34, 164 62, 158 112 C164 140, 148 154, 132 150 L68 150 C52 154, 36 140, 42 112 Z" fill="${p.hairShade}" />
+          <path d="M52 98 C54 56, 76 38, 100 38 C124 38, 146 56, 148 98 C132 76, 108 72, 100 80 C92 72, 68 76, 52 98 Z" fill="${p.hair}" />
+          <circle cx="100" cy="36" r="10" fill="${p.hair}" stroke="#2B2342" stroke-width="3" />
+        `,
+        noir: `
+          <path d="M44 112 C38 60, 68 34, 100 34 C132 34, 162 60, 156 112 L152 152 L48 152 Z" fill="${p.hairShade}" />
+          <path d="M52 98 C54 56, 76 38, 100 38 C124 38, 146 56, 148 98 C126 70, 96 68, 66 96 Z" fill="${p.hair}" />
+          <ellipse cx="100" cy="42" rx="46" ry="8" fill="#1E1B4B" stroke="#2B2342" stroke-width="3" />
+          <path d="M70 42 C72 22, 128 22, 130 42 Z" fill="#312E81" stroke="#2B2342" stroke-width="3" />
+        `,
+        thunder: `
+          <path d="M44 102 C40 54, 68 32, 100 32 C132 32, 160 54, 156 102 L148 134 L52 134 Z" fill="${p.hairShade}" />
+          <path d="M52 92 C54 54, 76 38, 100 38 C124 38, 146 54, 148 92 L134 72 L114 82 L100 66 L86 82 L66 72 Z" fill="${p.hair}" />
+          <polygon points="100,18 92,34 102,34 96,48 112,30 101,30" fill="#FACC15" stroke="#2B2342" stroke-width="2.5" stroke-linejoin="round" />
+        `
+      };
+
+      const expressionMap = {
+        sorane: `
+          <ellipse cx="81" cy="103" rx="6.2" ry="7.8" fill="#2B2342" />
+          <ellipse cx="119" cy="103" rx="6.2" ry="7.8" fill="#2B2342" />
+          <circle cx="83" cy="100" r="2.6" fill="#FFFFFF" />
+          <circle cx="121" cy="100" r="2.6" fill="#FFFFFF" />
+          <path d="M92 117 Q100 126 108 117" fill="#FF8FA3" stroke="#2B2342" stroke-width="3" stroke-linecap="round" />
+        `,
+        fuwari: `
+          <path d="M74 104 Q81 97 88 104" fill="none" stroke="#2B2342" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M112 104 Q119 97 126 104" fill="none" stroke="#2B2342" stroke-width="3.6" stroke-linecap="round" />
+          <ellipse cx="100" cy="119" rx="4.5" ry="5.2" fill="#FF9EB5" stroke="#2B2342" stroke-width="2.6" />
+        `,
+        spark: `
+          <path d="M74 103 Q81 96 88 103" fill="none" stroke="#2B2342" stroke-width="3.8" stroke-linecap="round" />
+          <circle cx="119" cy="103" r="6.8" fill="#2B2342" />
+          <circle cx="121" cy="100.5" r="2.6" fill="#FFFFFF" />
+          <path d="M89 116 Q100 128 111 116 Z" fill="#FF6B8B" stroke="#2B2342" stroke-width="3" stroke-linejoin="round" />
+        `,
+        groovy: `
+          <ellipse cx="81" cy="103" rx="6" ry="6.2" fill="#2B2342" />
+          <ellipse cx="119" cy="103" rx="6" ry="6.2" fill="#2B2342" />
+          <circle cx="83" cy="101" r="2.2" fill="#FFFFFF" />
+          <circle cx="121" cy="101" r="2.2" fill="#FFFFFF" />
+          <path d="M90 117 Q95 122 100 117 Q105 122 110 117" fill="none" stroke="#2B2342" stroke-width="3.2" stroke-linecap="round" />
+        `
+      };
+
+      const expr =
+        expressionMap[char.id] ||
+        `
+          <ellipse cx="81" cy="103" rx="6" ry="7.2" fill="#2B2342" />
+          <ellipse cx="119" cy="103" rx="6" ry="7.2" fill="#2B2342" />
+          <circle cx="83" cy="100.5" r="2.4" fill="#FFFFFF" />
+          <circle cx="121" cy="100.5" r="2.4" fill="#FFFFFF" />
+          <path d="M91 117 Q100 125 109 117" fill="none" stroke="#2B2342" stroke-width="3.4" stroke-linecap="round" />
+        `;
+
+      return `
+        <svg class="${sizeClass} max-w-full drop-shadow-md select-none" viewBox="0 0 200 200" role="img" aria-label="${char.name}のポップなキャラクターイラスト">
+          <defs>
+            <linearGradient id="${uid}-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${p.bg1}" />
+              <stop offset="100%" stop-color="${p.bg2}" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="92" fill="url(#${uid}-bg)" stroke="#FFFFFF" stroke-width="6" />
+          <circle cx="100" cy="100" r="82" fill="none" stroke="${p.accent}" stroke-width="2.5" stroke-dasharray="6 7" opacity="0.55" />
+          <text x="24" y="54" font-size="18" fill="${p.accentDark}" opacity="0.75">♪</text>
+          <text x="162" y="52" font-size="16" fill="${p.prop}" opacity="0.9">✦</text>
+          <text x="160" y="158" font-size="17" fill="${p.accentDark}" opacity="0.7">♫</text>
+          <path d="M46 100 C46 54, 154 54, 154 100" fill="none" stroke="#2B2342" stroke-width="8" stroke-linecap="round" />
+          <path d="M46 100 C46 54, 154 54, 154 100" fill="none" stroke="${p.accent}" stroke-width="4" stroke-linecap="round" />
+          ${hairShapes[char.id] || hairShapes.kanon}
+          <path d="M58 178 C62 146, 78 138, 100 138 C122 138, 138 146, 142 178 Z" fill="${p.outfit}" stroke="#2B2342" stroke-width="3.8" stroke-linejoin="round" />
+          <path d="M84 140 L100 156 L116 140" fill="none" stroke="${p.accent}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="100" cy="101" rx="44" ry="40" fill="#FFF2E8" stroke="#2B2342" stroke-width="3.8" />
+          <ellipse cx="69" cy="112" rx="7.5" ry="4.5" fill="#FF8FA3" opacity="0.55" />
+          <ellipse cx="131" cy="112" rx="7.5" ry="4.5" fill="#FF8FA3" opacity="0.55" />
+          ${expr}
+          <rect x="38" y="88" width="16" height="28" rx="8" fill="${p.accent}" stroke="#2B2342" stroke-width="3.5" />
+          <rect x="146" y="88" width="16" height="28" rx="8" fill="${p.accent}" stroke="#2B2342" stroke-width="3.5" />
+          <g transform="translate(132, 128) rotate(22)">
+            <rect x="-5" y="10" width="10" height="28" rx="5" fill="#2B2342" />
+            <rect x="-3" y="16" width="6" height="6" rx="2" fill="${p.prop}" />
+            <circle cx="0" cy="6" r="10.5" fill="${p.accent}" stroke="#2B2342" stroke-width="3.2" />
+            <path d="M-8 6 H8 M0 -2 V14" stroke="#FFFFFF" stroke-width="1.8" opacity="0.7" />
+          </g>
+        </svg>
+      `;
+    }
+
+    /**
+     * 5軸レーダーチャートSVG描画
+     */
+    function renderRadarSVG(values, accentColor) {
+      const labels = ["高音域", "透明感", "息成分", "パワー", "リズム感"];
+      const cx = 135;
+      const cy = 122;
+      const maxR = 76;
+      const toPoint = (idx, ratio) => {
+        const angle = (-90 + idx * 72) * (Math.PI / 180);
+        return [cx + Math.cos(angle) * maxR * ratio, cy + Math.sin(angle) * maxR * ratio];
+      };
+
+      const gridPolys = [0.33, 0.66, 1]
+        .map((ratio) => `<polygon points="${labels.map((_, i) => toPoint(i, ratio).join(",")).join(" ")}" fill="none" stroke="#DDD6FE" stroke-width="1.5" />`)
+        .join("");
+
+      const axes = labels
+        .map((_, i) => {
+          const [x, y] = toPoint(i, 1);
+          return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#DDD6FE" stroke-width="1.5" />`;
+        })
+        .join("");
+
+      const dataPts = values.map((val, i) => toPoint(i, Math.max(0.18, val / 100)).join(",")).join(" ");
+      const dots = values
+        .map((val, i) => {
+          const [x, y] = toPoint(i, Math.max(0.18, val / 100));
+          return `<circle cx="${x}" cy="${y}" r="4.5" fill="${accentColor}" stroke="#FFFFFF" stroke-width="2" />`;
+        })
+        .join("");
+
+      const textEls = labels
+        .map((label, i) => {
+          const [x, y] = toPoint(i, 1.27);
+          return `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2B2342">${label}</text>`;
+        })
+        .join("");
+
+      return `
+        <svg class="w-full max-w-[260px] mx-auto" viewBox="0 0 270 242" role="img" aria-label="声質パラメータの5軸レーダーチャート">
+          ${gridPolys}
+          ${axes}
+          <polygon points="${dataPts}" fill="${accentColor}" fill-opacity="0.28" stroke="${accentColor}" stroke-width="3" stroke-linejoin="round" />
+          ${dots}
+          ${textEls}
+        </svg>
+      `;
+    }
+
+    /**
+     * アプリ状態管理
+     */
+    const state = {
+      screen: "intro", // "intro" | "quiz" | "result"
+      currentStep: 0,
+      answers: Array(QUESTIONS.length).fill(null),
+      resultData: null,
+      genderTab: "male" // "male" | "female"（スマホで見やすいタブ切り替え）
+    };
+
+    const mainEl = document.getElementById("app-main");
+    const dockInnerEl = document.getElementById("bottom-dock-inner");
+    const toastEl = document.getElementById("toast");
+    const toastTextEl = document.getElementById("toast-text");
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastTextEl.textContent = message;
+      toastEl.classList.remove("opacity-0", "translate-y-3");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add("opacity-0", "translate-y-3");
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    /**
+     * 4軸スコアから全12タイプの適合度を算出
+     */
+    function calculateDiagnosis() {
+      const userScores = {
+        High: 0, Mid: 0, Low: 0,
+        Clear: 0, Airy: 0, Husky: 0,
+        Head: 0, Chest: 0,
+        Groove: 0, Ballad: 0
+      };
+
+      state.answers.forEach((optIdx, qIdx) => {
+        if (optIdx === null) return;
+        const opt = QUESTIONS[qIdx].options[optIdx];
+        Object.entries(opt.scores).forEach(([axis, val]) => {
+          userScores[axis] += val;
+        });
+      });
+
+      const axisKeys = Object.keys(userScores);
+      const userNorm = Math.sqrt(axisKeys.reduce((sum, k) => sum + userScores[k] ** 2, 0)) || 1;
+
+      const ranked = CHARACTERS.map((char) => {
+        const targetNorm = Math.sqrt(axisKeys.reduce((sum, k) => sum + char.target[k] ** 2, 0)) || 1;
+        const dot = axisKeys.reduce((sum, k) => sum + userScores[k] * char.target[k], 0);
+        const cosine = dot / (userNorm * targetNorm);
+        const matchPercent = Math.min(99, Math.max(62, Math.round(54 + cosine * 45)));
+        return { char, matchPercent, cosine };
+      }).sort((a, b) => b.cosine - a.cosine);
+
+      return { primary: ranked[0], runnerUp: ranked[1], userScores };
+    }
+
+    function startQuiz() {
+      SoundFX.playStart();
+      state.screen = "quiz";
+      state.currentStep = 0;
+      state.answers = Array(QUESTIONS.length).fill(null);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildShareText() {
+      const { primary } = state.resultData;
+      const char = primary.char;
+      return [
+        "【ボイスパレット12 歌声診断結果】",
+        `タイプ：${char.name}（${char.catchphrase}）`,
+        `適合度：${primary.matchPercent}%｜${char.code}`,
+        `男性アーティスト：${char.maleArtists.map((a) => a.name).join(" / ")}`,
+        `女性アーティスト：${char.femaleArtists.map((a) => a.name).join(" / ")}`,
+        `男性おすすめ曲：${char.maleSongs.map((s) => `「${s.title}」`).join("・")}`,
+        `女性おすすめ曲：${char.femaleSongs.map((s) => `「${s.title}」`).join("・")}`,
+        location.href
+      ].join("\n");
+    }
+
+    /**
+     * Web Share API（スマホ標準シェアシート）＋非対応環境向けクリップボードコピー
+     */
+    async function shareResult() {
+      const text = buildShareText();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "ボイスパレット12｜歌声診断結果",
+            text
+          });
+          showToast("シェアしました！");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      copyTextToClipboard(text);
+    }
+
+    function copyTextToClipboard(text) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        showToast(ok ? "診断結果をコピーしました！" : "コピーの準備ができました");
+      } catch (err) {
+        showToast("コピーに失敗しました");
+      }
+    }
+
+    /**
+     * 画面下部の固定アクションバーを描画（片手操作向け）
+     */
+    function renderBottomDock() {
+      if (state.screen === "intro") {
+        dockInnerEl.innerHTML = `
+          <button
+            id="dock-dex"
+            type="button"
+            class="px-4 py-3 rounded-2xl bg-[#F5F0FF] text-[#2B2342] font-bold shrink-0 cursor-pointer"
+          >
+            図鑑
+          </button>
+          <button
+            id="dock-start"
+            type="button"
+            class="btn-pop flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B8B] via-[#9B72FF] to-[#56B4FF] text-white font-extrabold cursor-pointer"
+          >
+            診断をはじめる（全8問）♪
+          </button>
+        `;
+        document.getElementById("dock-dex").addEventListener("click", openDexModal);
+        document.getElementById("dock-start").addEventListener("click", startQuiz);
+        return;
+      }
+
+      if (state.screen === "quiz") {
+        const hasSelection = state.answers[state.currentStep] !== null;
+        const isLast = state.currentStep === QUESTIONS.length - 1;
+        dockInnerEl.innerHTML = `
+          <button
+            id="dock-back"
+            type="button"
+            class="flex-1 py-3 px-4 rounded-2xl bg-[#F5F0FF] text-[#2B2342] font-bold cursor-pointer"
+          >
+            ${state.currentStep === 0 ? "← トップ" : "← 戻る"}
+          </button>
+          <button
+            id="dock-next"
+            type="button"
+            class="btn-pop flex-[1.4] py-3 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B8B] to-[#9B72FF] text-white font-extrabold cursor-pointer"
+            ${hasSelection ? "" : "disabled"}
+          >
+            ${isLast ? "結果を見る ✨" : "次へ →"}
+          </button>
+        `;
+        document.getElementById("dock-back").addEventListener("click", () => {
+          SoundFX.playBack();
+          if (state.currentStep === 0) {
+            state.screen = "intro";
+          } else {
+            state.currentStep -= 1;
+          }
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        document.getElementById("dock-next").addEventListener("click", () => {
+          if (state.answers[state.currentStep] === null) return;
+          if (!isLast) {
+            SoundFX.playSelect(1);
+            state.currentStep += 1;
+            render();
+          } else {
+            state.resultData = calculateDiagnosis();
+            state.genderTab = "male";
+            state.screen = "result";
+            SoundFX.playResult();
+            render();
+          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        return;
+      }
+
+      // 結果画面：結果シェア & もう一度診断
+      dockInnerEl.innerHTML = `
+        <button
+          id="dock-retry"
+          type="button"
+          class="flex-1 py-3 px-3 rounded-2xl bg-[#F5F0FF] text-[#2B2342] font-bold cursor-pointer"
+        >
+          もう一度診断 ↻
+        </button>
+        <button
+          id="dock-share"
+          type="button"
+          class="btn-pop flex-[1.3] py-3 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B8B] via-[#9B72FF] to-[#56B4FF] text-white font-extrabold cursor-pointer"
+        >
+          結果をシェア 📤
+        </button>
+      `;
+      document.getElementById("dock-retry").addEventListener("click", startQuiz);
+      document.getElementById("dock-share").addEventListener("click", shareResult);
+    }
+
+    /**
+     * スタート画面描画
+     */
+    function renderIntro() {
+      mainEl.innerHTML = `
+        <section class="screen-enter studio-card rounded-3xl p-5 sm:p-9 text-center">
+          <div class="flex items-end justify-center gap-1.5 h-6 mb-3" aria-hidden="true">
+            <span class="eq-bar w-1.5 h-4 rounded-full bg-[#FF6B8B]" style="animation-delay:0s"></span>
+            <span class="eq-bar w-1.5 h-6 rounded-full bg-[#9B72FF]" style="animation-delay:0.15s"></span>
+            <span class="eq-bar w-1.5 h-6 rounded-full bg-[#2DD4BF]" style="animation-delay:0.3s"></span>
+            <span class="eq-bar w-1.5 h-4 rounded-full bg-[#FFD166]" style="animation-delay:0.45s"></span>
+            <span class="eq-bar w-1.5 h-5 rounded-full bg-[#56B4FF]" style="animation-delay:0.6s"></span>
+          </div>
+
+          <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#FFF0F4] text-[#E11D48] font-extrabold text-xs mb-3">
+            邦楽セレクト × 全12タイプ
+          </span>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-[#2B2342] leading-tight mb-3">
+            あなたの歌声に合う<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B8B] via-[#9B72FF] to-[#2DD4BF]">
+              邦楽アーティスト＆名曲
+            </span>
+            を診断
+          </h1>
+
+          <p class="text-sm sm:text-base text-[#6A6085] max-w-lg mx-auto leading-relaxed mb-5">
+            音域・声質・響き・表現力の4軸に基づく8問に答えるだけ。
+            全12キャラから声質タイプと、おすすめのアーティスト＆邦楽を提案します。
+          </p>
+
+          <div class="flex items-center justify-center -space-x-3 sm:space-x-1 mb-2">
+            <div class="char-bounce" style="animation-delay:0s">
+              ${renderCharacterSVG(CHARACTERS[0], "w-24 h-24 sm:w-28 sm:h-28")}
+            </div>
+            <div class="char-bounce z-10 scale-110" style="animation-delay:0.35s">
+              ${renderCharacterSVG(CHARACTERS[2], "w-28 h-28 sm:w-32 sm:h-32")}
+            </div>
+            <div class="char-bounce" style="animation-delay:0.7s">
+              ${renderCharacterSVG(CHARACTERS[3], "w-24 h-24 sm:w-28 sm:h-28")}
+            </div>
+          </div>
+          <p class="text-xs text-[#6A6085]">画面下のボタンから片手ですぐにスタートできます ↓</p>
+        </section>
+      `;
+    }
+
+    /**
+     * 質問画面描画
+     */
+    function renderQuiz() {
+      const q = QUESTIONS[state.currentStep];
+      const progress = ((state.currentStep + 1) / QUESTIONS.length) * 100;
+      const letters = ["A", "B", "C", "D"];
+      const badgeColors = [
+        "bg-[#FFE4EC] text-[#E11D48]",
+        "bg-[#E4FBF5] text-[#0D9488]",
+        "bg-[#EFE8FF] text-[#7E22CE]",
+        "bg-[#FFF6D6] text-[#B45309]"
+      ];
+
+      mainEl.innerHTML = `
+        <section class="screen-enter studio-card rounded-3xl p-4 sm:p-7">
+          <div class="mb-4">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold mb-2">
+              <span class="px-2.5 py-1 rounded-full bg-[#F3ECFF] text-[#7E22CE]">${q.axisTag}</span>
+              <span class="text-[#2B2342]">Q${state.currentStep + 1} / ${QUESTIONS.length}</span>
+            </div>
+            <div class="w-full h-3 bg-[#F1ECFA] rounded-full overflow-hidden p-0.5">
+              <div
+                class="h-full rounded-full bg-gradient-to-r from-[#FF6B8B] via-[#9B72FF] to-[#2DD4BF] transition-all duration-300"
+                style="width: ${progress}%"
+              ></div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h2 class="text-lg sm:text-2xl font-extrabold text-[#2B2342] leading-snug mb-1">
+              ${q.title}
+            </h2>
+            <p class="text-xs sm:text-sm text-[#6A6085]">${q.subtitle}</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            ${q.options
+              .map((opt, idx) => {
+                const isSelected = state.answers[state.currentStep] === idx;
+                return `
+                  <button
+                    type="button"
+                    data-option-index="${idx}"
+                    class="choice-card ${isSelected ? "selected" : "bg-white"} w-full text-left p-4 rounded-2xl border-2 border-purple-100 flex items-start gap-3 cursor-pointer"
+                  >
+                    <span class="w-8 h-8 shrink-0 rounded-full ${badgeColors[idx]} font-extrabold text-sm flex items-center justify-center mt-0.5">
+                      ${letters[idx]}
+                    </span>
+                    <span class="flex-1 min-w-0">
+                      <span class="block font-bold text-base text-[#2B2342] leading-snug mb-1">
+                        ${opt.label}
+                      </span>
+                      <span class="block text-xs text-[#6A6085]">${opt.hint}</span>
+                    </span>
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+        </section>
+      `;
+
+      mainEl.querySelectorAll("[data-option-index]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-option-index"));
+          SoundFX.playSelect(idx);
+          state.answers[state.currentStep] = idx;
+
+          if (state.currentStep < QUESTIONS.length - 1) {
+            state.currentStep += 1;
+            render();
+          } else {
+            state.resultData = calculateDiagnosis();
+            state.genderTab = "male";
+            state.screen = "result";
+            SoundFX.playResult();
+            render();
+          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    /**
+     * 診断結果画面描画（スマホで見やすい男性／女性タブ切り替え対応）
+     */
+    function renderResult() {
+      const { primary, runnerUp } = state.resultData;
+      const char = primary.char;
+      const p = char.palette;
+      const isMale = state.genderTab === "male";
+      const artists = isMale ? char.maleArtists : char.femaleArtists;
+      const songs = isMale ? char.maleSongs : char.femaleSongs;
+
+      mainEl.innerHTML = `
+        <div class="screen-enter space-y-4">
+          <!-- メイン結果カード -->
+          <section class="studio-card rounded-3xl p-5 sm:p-7">
+            <div class="flex flex-col sm:flex-row items-center gap-5">
+              <div class="flex flex-col items-center shrink-0">
+                <div class="char-bounce">
+                  ${renderCharacterSVG(char, "w-44 h-44 sm:w-52 sm:h-52")}
+                </div>
+                <span
+                  class="mt-2 inline-flex items-center px-3.5 py-1 rounded-full text-xs font-extrabold text-white shadow-sm"
+                  style="background: linear-gradient(135deg, ${p.accent}, ${p.accentDark})"
+                >
+                  No.${char.number}｜適合度 ${primary.matchPercent}%
+                </span>
+              </div>
+
+              <div class="flex-1 text-center sm:text-left min-w-0">
+                <p class="text-xs font-extrabold tracking-wider text-[#9B72FF] mb-1">${char.code}</p>
+                <h1 class="text-3xl font-extrabold text-[#2B2342] mb-1">${char.name}</h1>
+                <p class="text-base font-bold mb-3" style="color: ${p.accentDark}">${char.catchphrase}</p>
+
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 mb-3">
+                  ${char.tags
+                    .map((tag) => `<span class="px-2.5 py-1 rounded-full bg-white border border-purple-100 text-xs font-bold text-[#2B2342]">#${tag}</span>`)
+                    .join("")}
+                </div>
+
+                ${
+                  runnerUp
+                    ? `
+                      <button
+                        id="btn-view-runnerup"
+                        type="button"
+                        class="inline-flex items-center gap-1.5 bg-[#F8F5FF] border border-purple-100 px-3.5 py-2 rounded-2xl text-xs font-bold text-[#2B2342] cursor-pointer"
+                      >
+                        <span class="text-[#6A6085]">サブ要素：</span>
+                        <span class="underline decoration-pink-400">${runnerUp.char.name}（${runnerUp.matchPercent}%）</span>
+                      </button>
+                    `
+                    : ""
+                }
+              </div>
+            </div>
+          </section>
+
+          <!-- 声質解説 + 5軸レーダーチャート -->
+          <section class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-7 studio-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+              <div>
+                <h2 class="text-base font-extrabold text-[#2B2342] mb-2">🎙️ 声質の詳細解説</h2>
+                <p class="text-sm sm:text-base text-[#3E3559] leading-relaxed">${char.description}</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-purple-100" style="background: linear-gradient(135deg, ${p.bg1}, #FFFFFF)">
+                <p class="text-xs font-extrabold mb-1" style="color: ${p.accentDark}">✨ カラオケで映えるコツ・キー設定</p>
+                <p class="text-sm text-[#2B2342] leading-relaxed">${char.tips}</p>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 studio-card rounded-3xl p-5 flex flex-col items-center justify-center">
+              <h2 class="text-sm font-extrabold text-[#2B2342] mb-1">声質パラメータ（5軸）</h2>
+              ${renderRadarSVG(char.radar, p.accent)}
+            </div>
+          </section>
+
+          <!-- 男女タブ切り替え：アーティスト5名＆おすすめ曲5曲 -->
+          <section class="studio-card rounded-3xl p-4 sm:p-6">
+            <h2 class="text-base font-extrabold text-[#2B2342] mb-3">
+              🌟 似合う邦楽アーティスト5名 ＆ おすすめ曲5曲
+            </h2>
+
+            <!-- スマホで押しやすい2分割セグメントタブ -->
+            <div
+              class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#F3EEFF] mb-4"
+              role="tablist"
+              aria-label="ボーカル性別切り替え"
+            >
+              <button
+                id="tab-male"
+                type="button"
+                role="tab"
+                aria-selected="${isMale ? "true" : "false"}"
+                class="py-2.5 px-3 rounded-xl font-extrabold transition cursor-pointer ${
+                  isMale
+                    ? "bg-[#0284C7] text-white shadow-sm"
+                    : "text-[#4E446B] hover:bg-white/60"
+                }"
+              >
+                男性（5名 / 5曲）
+              </button>
+              <button
+                id="tab-female"
+                type="button"
+                role="tab"
+                aria-selected="${!isMale ? "true" : "false"}"
+                class="py-2.5 px-3 rounded-xl font-extrabold transition cursor-pointer ${
+                  !isMale
+                    ? "bg-[#DB2777] text-white shadow-sm"
+                    : "text-[#4E446B] hover:bg-white/60"
+                }"
+              >
+                女性（5名 / 5曲）
+              </button>
+            </div>
+
+            <!-- アーティスト5名 -->
+            <div class="mb-5">
+              <h3 class="text-sm font-extrabold ${isMale ? "text-[#0369A1]" : "text-[#BE185D]"} mb-2.5">
+                ${isMale ? "おすすめ男性アーティスト 5名" : "おすすめ女性アーティスト 5名"}
+              </h3>
+              <div class="space-y-2.5">
+                ${artists
+                  .map(
+                    (a, idx) => `
+                      <div class="rounded-2xl p-3.5 border ${isMale ? "bg-[#F7FAFF] border-sky-100" : "bg-[#FFF7FA] border-pink-100"}">
+                        <p class="font-extrabold text-base text-[#2B2342] mb-0.5">${idx + 1}. ${a.name}</p>
+                        <p class="text-xs sm:text-sm text-[#5B5175] leading-relaxed">${a.reason}</p>
+                      </div>
+                    `
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <!-- おすすめ曲5曲 -->
+            <div>
+              <h3 class="text-sm font-extrabold ${isMale ? "text-[#0369A1]" : "text-[#BE185D]"} mb-2.5">
+                ${isMale ? "男性ボーカルおすすめ曲 5曲" : "女性ボーカルおすすめ曲 5曲"}
+              </h3>
+              <ol class="space-y-2.5">
+                ${songs
+                  .map(
+                    (s, i) => `
+                      <li class="rounded-2xl p-3.5 border ${isMale ? "bg-[#F7FAFF] border-sky-100" : "bg-[#FFF7FA] border-pink-100"} flex items-start gap-3">
+                        <span
+                          class="w-7 h-7 shrink-0 rounded-full text-white font-extrabold text-xs flex items-center justify-center mt-0.5"
+                          style="background: ${isMale ? "#0284C7" : "#DB2777"}"
+                        >
+                          ${i + 1}
+                        </span>
+                        <div class="flex-1 min-w-0">
+                          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-1">
+                            <span class="font-extrabold text-base text-[#2B2342]">「${s.title}」</span>
+                            <span class="text-xs font-bold text-[#6A6085]">／ ${s.artist}</span>
+                          </div>
+                          <p class="text-xs sm:text-sm text-[#4E446B] leading-relaxed">💡 ${s.tip}</p>
+                        </div>
+                      </li>
+                    `
+                  )
+                  .join("")}
+              </ol>
+            </div>
+          </section>
+        </div>
+      `;
+
+      document.getElementById("tab-male").addEventListener("click", () => {
+        if (state.genderTab === "male") return;
+        SoundFX.playSelect(0);
+        state.genderTab = "male";
+        renderResult();
+      });
+
+      document.getElementById("tab-female").addEventListener("click", () => {
+        if (state.genderTab === "female") return;
+        SoundFX.playSelect(2);
+        state.genderTab = "female";
+        renderResult();
+      });
+
+      const runnerUpBtn = document.getElementById("btn-view-runnerup");
+      if (runnerUpBtn && runnerUp) {
+        runnerUpBtn.addEventListener("click", () => {
+          SoundFX.playSelect(1);
+          state.resultData = {
+            primary: runnerUp,
+            runnerUp: primary,
+            userScores: state.resultData.userScores
+          };
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    }
+
+    /**
+     * 全12キャラ図鑑ボトムシート／モーダル
+     */
+    const dexModal = document.getElementById("dex-modal");
+    const dexGrid = document.getElementById("dex-grid");
+
+    function openDexModal() {
+      SoundFX.playSelect(2);
+      dexGrid.innerHTML = CHARACTERS.map(
+        (char) => `
+          <button
+            type="button"
+            data-dex-char="${char.id}"
+            class="bg-white hover:bg-[#FFF8FB] rounded-2xl p-3 border-2 border-purple-100 hover:border-[#FF6B8B] shadow-sm text-center transition flex flex-col items-center cursor-pointer"
+          >
+            ${renderCharacterSVG(char, "w-24 h-24 sm:w-28 sm:h-28")}
+            <span class="mt-1.5 text-[11px] font-extrabold text-[#9B72FF]">No.${char.number}</span>
+            <span class="text-base font-extrabold text-[#2B2342]">${char.name}</span>
+            <span class="text-xs text-[#6A6085] leading-snug mt-0.5">${char.catchphrase}</span>
+          </button>
+        `
+      ).join("");
+
+      dexGrid.querySelectorAll("[data-dex-char]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const id = card.getAttribute("data-dex-char");
+          const chosen = CHARACTERS.find((c) => c.id === id);
+          if (!chosen) return;
+          SoundFX.playResult();
+          state.resultData = {
+            primary: { char: chosen, matchPercent: 100 },
+            runnerUp: null,
+            userScores: null
+          };
+          state.genderTab = "male";
+          state.screen = "result";
+          closeDexModal();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      dexModal.classList.remove("hidden");
+      dexModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDexModal() {
+      dexModal.classList.add("hidden");
+      dexModal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    /**
+     * 背景の音符デコレーションを配置
+     */
+    function initFloatingNotes() {
+      const layer = document.getElementById("floating-notes-layer");
+      const items = [
+        { glyph: "♪", top: "9%", left: "4%", size: "26px", color: "#FF6B8B", delay: "0s" },
+        { glyph: "♫", top: "17%", left: "90%", size: "28px", color: "#9B72FF", delay: "1.4s" },
+        { glyph: "✦", top: "48%", left: "3%", size: "20px", color: "#2DD4BF", delay: "2.2s" },
+        { glyph: "♪", top: "70%", left: "92%", size: "24px", color: "#56B4FF", delay: "0.8s" },
+        { glyph: "♫", top: "82%", left: "6%", size: "26px", color: "#F59E0B", delay: "1.9s" }
+      ];
+      layer.innerHTML = items
+        .map(
+          (n) => `<span class="floating-note font-bold" style="top:${n.top};left:${n.left};font-size:${n.size};color:${n.color};animation-delay:${n.delay}">${n.glyph}</span>`
+        )
+        .join("");
+    }
+
+    /**
+     * 画面全体の描画ディスパッチ
+     */
+    function render() {
+      if (state.screen === "intro") {
+        renderIntro();
+      } else if (state.screen === "quiz") {
+        renderQuiz();
+      } else {
+        renderResult();
+      }
+      renderBottomDock();
+    }
+
+    // グローバルイベント登録
+    document.getElementById("btn-home").addEventListener("click", () => {
+      SoundFX.playBack();
+      state.screen = "intro";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btn-open-dex-header").addEventListener("click", openDexModal);
+    document.getElementById("btn-close-dex").addEventListener("click", closeDexModal);
+    dexModal.addEventListener("click", (e) => {
+      if (e.target === dexModal) closeDexModal();
+    });
+
+    document.getElementById("btn-sound-toggle").addEventListener("click", () => {
+      SoundFX.enabled = !SoundFX.enabled;
+      const btn = document.getElementById("btn-sound-toggle");
+      const icon = document.getElementById("sound-icon");
+      const label = document.getElementById("sound-label");
+      btn.setAttribute("aria-pressed", String(SoundFX.enabled));
+      icon.textContent = SoundFX.enabled ? "🔊" : "🔇";
+      label.textContent = SoundFX.enabled ? "音ON" : "音OFF";
+      if (SoundFX.enabled) SoundFX.playSelect(0);
+    });
+
+    initFloatingNotes();
+    render();
+  </script>
+</body>
+</html>
